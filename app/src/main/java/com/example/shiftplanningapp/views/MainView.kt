@@ -2,16 +2,20 @@ package com.example.shiftplanningapp.views
 
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.shiftplanningapp.viewmodels.MainViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun MainView() {
+fun MainView(mainViewModel: MainViewModel = viewModel()) {
     var expanded by remember { mutableStateOf(false) }
-    var selectedView by remember { mutableStateOf("Home") }
+    val selectedView = mainViewModel.selectedView
 
     val views = listOf("Home", "Login","Register","Settings","ShiftPlanning")
 
@@ -39,14 +43,17 @@ fun MainView() {
         // Dropdown Menu to select views
         Box {
             Button(onClick = { expanded = true }) {
-                Text(selectedView)
+                Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(selectedView)
+                    Icon(Icons.Filled.ArrowDropDown, contentDescription = "Dropdown")
+                }
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 views.forEach { view ->
                     DropdownMenuItem(
                         text = { Text(view) },
                         onClick = {
-                            selectedView = view
+                            mainViewModel.selectView(view)
                             expanded = false
                         }
                     )
@@ -57,8 +64,9 @@ fun MainView() {
         Spacer(modifier = Modifier.height(32.dp))
 
         // Load selected component
-      //  when (selectedView) {
+        when (selectedView) {
+            "Login" -> LoginView()
     //TODO: add views to go to
-      //  }
+        }
     }
 }
