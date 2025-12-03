@@ -66,7 +66,7 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
             "Login" -> LoginView()
             "Register" -> RegisterView()
             "Profile" -> ProfileView()
-            "Calender" -> CalenderView()
+            "Calendar" -> CalendarView(mainViewModel)
         }
     }
 }
