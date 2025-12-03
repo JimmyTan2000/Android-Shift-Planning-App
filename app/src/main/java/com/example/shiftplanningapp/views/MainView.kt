@@ -17,8 +17,6 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
     var expanded by remember { mutableStateOf(false) }
     val selectedView = mainViewModel.selectedView
 
-    val views = listOf("Home", "Login","Register","Settings","ShiftPlanning")
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -35,21 +33,20 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
         Spacer(modifier = Modifier.height(24.dp))
 
 
-
-
-
-
         //==================================================== only for testing =======================================================/
         // Dropdown Menu to select views
         Box {
             Button(onClick = { expanded = true }) {
-                Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(selectedView)
                     Icon(Icons.Filled.ArrowDropDown, contentDescription = "Dropdown")
                 }
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                views.forEach { view ->
+                mainViewModel.views.forEach { view ->
                     DropdownMenuItem(
                         text = { Text(view) },
                         onClick = {
@@ -65,8 +62,11 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
 
         // Load selected component
         when (selectedView) {
+            "Home" -> HomeView()
             "Login" -> LoginView()
-    //TODO: add views to go to
+            "Register" -> RegisterView()
+            "Profile" -> ProfileView()
+            "Calender" -> CalenderView()
         }
     }
 }
