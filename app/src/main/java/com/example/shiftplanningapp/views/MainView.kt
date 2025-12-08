@@ -62,10 +62,10 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
 
         // Load selected component
         when (selectedView) {
-            "Home" -> HomeView()
+            "Home" -> HomeView(mainViewModel)
             "Login" -> LoginView()
             "Register" -> RegisterView()
-            "Profile" -> ProfileView()
+            "Profile" -> ProfileView(mainViewModel)
             "Calendar" -> CalendarView(mainViewModel)
         }
     }
