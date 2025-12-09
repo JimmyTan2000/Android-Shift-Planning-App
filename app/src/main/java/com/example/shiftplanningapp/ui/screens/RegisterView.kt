@@ -1,4 +1,4 @@
-package com.example.shiftplanningapp.views
+package com.example.shiftplanningapp.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text

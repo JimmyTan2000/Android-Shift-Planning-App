@@ -1,6 +1,5 @@
-package com.example.shiftplanningapp.views
+package com.example.shiftplanningapp.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -8,7 +7,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.example.shiftplanningapp.viewmodels.*
+import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.TimeSlot
 
 @Composable
 fun CalendarView(vm: MainViewModel) {

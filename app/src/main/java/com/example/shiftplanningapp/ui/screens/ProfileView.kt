@@ -1,4 +1,4 @@
-package com.example.shiftplanningapp.views
+package com.example.shiftplanningapp.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.shiftplanningapp.viewmodels.MainViewModel
+import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
 fun ProfileView(vm: MainViewModel) {
