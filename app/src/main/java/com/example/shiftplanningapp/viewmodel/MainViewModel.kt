@@ -1,4 +1,4 @@
-package com.example.shiftplanningapp.viewmodels
+package com.example.shiftplanningapp.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
