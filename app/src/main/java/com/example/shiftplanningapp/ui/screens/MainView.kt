@@ -64,7 +64,7 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
         when (selectedView) {
             "Home" -> HomeView(mainViewModel)
             "Login" -> LoginView(mainViewModel)
-            "Register" -> RegisterView()
+            "Register" -> RegisterView(mainViewModel)
             "Profile" -> ProfileView(mainViewModel)
             "Calendar" -> CalendarView(mainViewModel)
         }
