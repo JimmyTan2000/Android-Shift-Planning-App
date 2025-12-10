@@ -1,0 +1,121 @@
+package com.example.shiftplanningapp.ui.components
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.shiftplanningapp.viewmodel.MainViewModel
+
+@Composable
+fun LoginCard(mainVM: MainViewModel) {
+
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var errorMsg by remember { mutableStateOf<String?>(null) }
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(
+                16.dp
+            ),
+        colors = CardDefaults.cardColors(containerColor = Color.LightGray)
+    ) {
+        Column(
+            modifier = Modifier.padding(
+                16.dp
+            ),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+        ) {
+
+            //============================= Text Fields ================================/
+            // Email field
+            AppTextField(
+                value = email,
+                onValueChange = { email = it },
+                label =
+                    "Email"
+            )
+
+            Spacer(
+                Modifier.height(
+                    8.dp
+                )
+            )
+
+            // Password field
+            AppTextField(
+                value = password,
+                onValueChange = { password = it },
+                label =
+                    "Password",
+                isPassword =
+                    true
+            )
+
+            Spacer(
+                Modifier.height(
+                    16.dp
+                )
+            )
+    //====================================== Buttons ========================================/
+            // Login button
+            Button(
+                onClick = { //TODO
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(
+                        0xFF2E7D32
+                    )
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    "Log in"
+                )
+            }
+
+            if (errorMsg != null) {
+                Text(errorMsg!!, color = Color.Red, fontSize = 12.sp)
+            }
+
+            // Reset password button
+            TextButton(
+                onClick = {
+                    //TODO
+                }
+            ) {
+                Text(
+                    "Forgotten password?", color = Color.Red
+                )
+            }
+
+            HorizontalDivider()
+            Spacer(
+                Modifier.height(
+                    8.dp
+                )
+            )
+
+            // Register button
+            Button(
+                onClick = {
+//TODO:
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(
+                        0xFF3F51B5
+                    )
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    "Create new account"
+                )
+            }
+        }
+    }
+}

@@ -1,41 +1,34 @@
 package com.example.shiftplanningapp.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.shiftplanningapp.ui.components.LoginCard
+import com.example.shiftplanningapp.ui.components.TopBar
+import com.example.shiftplanningapp.ui.components.appLogo
+import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun LoginView() {
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+fun LoginView(vm: MainViewModel) {
 
     Column(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        Modifier.fillMaxSize().padding(16.dp).background(Color.White),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Top
     ) {
-        Text("Login", style = MaterialTheme.typography.headlineSmall)
+        TopBar(showBack = false, title = "Login")
 
-        OutlinedTextField(
-            value = username,
-            onValueChange = { username = it },
-            label = { Text("Username") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
+        Spacer(Modifier.height(40.dp))
 
-        OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
-            label = { Text("Password") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
+        appLogo()
 
-        // TODO: login-logic
-        Button(onClick = {}, modifier = Modifier.fillMaxWidth()) {
-            Text("Login")
-        }
+        Spacer(Modifier.height(40.dp))
+
+        LoginCard(vm)
     }
 }
