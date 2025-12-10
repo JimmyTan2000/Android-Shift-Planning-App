@@ -15,15 +15,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
 fun HomeView(vm: MainViewModel) {
     Box(Modifier.fillMaxSize().background(Color.White)) {
         // Top Bar
-        Box(Modifier.fillMaxWidth().background(Color(0xFF222222)).padding(16.dp)) {
-            Text("Shift Planner", fontSize = 24.sp, color = Color.White, modifier = Modifier.align(Alignment.Center))
-        }
+        TopBar(
+            showBack = false,
+            title = "Shift Planner"
+        )
+
 
         // Center Content
         Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
