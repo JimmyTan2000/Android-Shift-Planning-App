@@ -41,14 +41,14 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(selectedView)
+                    Text(mainViewModel.displayName(selectedView))
                     Icon(Icons.Filled.ArrowDropDown, contentDescription = "Dropdown")
                 }
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 mainViewModel.views.forEach { view ->
                     DropdownMenuItem(
-                        text = { Text(view) },
+                        text = { Text(mainViewModel.displayName(view)) },
                         onClick = {
                             mainViewModel.selectView(view)
                             expanded = false
