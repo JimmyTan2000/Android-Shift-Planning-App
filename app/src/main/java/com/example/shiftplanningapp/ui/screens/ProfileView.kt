@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
@@ -21,16 +22,12 @@ fun ProfileView(vm: MainViewModel) {
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
         // Top Bar
-        Box(Modifier.fillMaxWidth().background(Color(0xFF222222)).padding(16.dp)) {
-            IconButton(
-                onClick = { vm.selectedView = "Home" },
-                modifier = Modifier.align(Alignment.CenterStart)
-            ) {
-                // If 'AutoMirrored' is red, change this to: Icons.Default.ArrowBack
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
-            }
-            Text("Shift Planner", fontSize = 24.sp, color = Color.White, modifier = Modifier.align(Alignment.Center))
-        }
+        TopBar(
+            showBack = true,
+            title = "Shift Planner",
+            onBack = { vm.selectedView = "Home" }
+        )
+
 
         // Profile Content
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
