@@ -6,6 +6,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AssignmentTurnedIn
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.Composable
@@ -28,6 +29,18 @@ fun BottomIconRow(vm: MainViewModel) {
                 .size(60.dp)
         ) {
             Icon(Icons.Default.CalendarToday, contentDescription = "Calendar")
+        }
+
+        // Bottom Center - Shift Overview
+        IconButton(
+            onClick = { vm.selectedView = "ShiftOverview" },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 32.dp)
+                .background(Color.LightGray, RoundedCornerShape(8.dp))
+                .size(60.dp)
+        ) {
+            Icon(Icons.Default.AssignmentTurnedIn, contentDescription = "Shift Overview")
         }
 
         // Bottom Right - Profile Button
