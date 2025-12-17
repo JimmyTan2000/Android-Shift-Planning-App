@@ -59,4 +59,8 @@ dependencies {
 // Lifecycle ViewModel for Compose
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
     implementation("androidx.compose.material:material-icons-extended")
+
+    //ThreetenABP >> Java.time
+    implementation("com.jakewharton.threetenabp:threetenabp:1.4.6")
+
 }
