@@ -7,4 +7,6 @@ object NavRoutes {
     const val Profile = "Profile"
     const val Calendar = "Calendar"
     const val ShiftOverview = "ShiftOverview"
+
+    const val PasswordReset = "PasswordReset"
 }
