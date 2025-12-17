@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.CalendarGrid
 import com.example.shiftplanningapp.ui.components.MonthSelector
@@ -18,7 +19,7 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 import org.threeten.bp.YearMonth
 
 @Composable
-fun ShiftOverviewView(vm: MainViewModel) {
+fun ShiftOverviewView(vm: MainViewModel,navController: NavHostController) {
     var currentMonth by remember { mutableStateOf(YearMonth.now()) }
 
     Column(Modifier.fillMaxSize()) {

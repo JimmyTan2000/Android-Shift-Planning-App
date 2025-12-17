@@ -8,13 +8,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.LoginCard
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.ui.components.appLogo
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun LoginView(vm: MainViewModel) {
+fun LoginView(vm: MainViewModel,navController: NavHostController) {
 
     Column(
         Modifier.fillMaxSize().padding(16.dp).background(Color.White),

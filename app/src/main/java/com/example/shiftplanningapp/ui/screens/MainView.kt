@@ -11,9 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 
 @Composable
-fun MainView(mainViewModel: MainViewModel = viewModel()) {
+fun MainView(mainViewModel: MainViewModel = viewModel(),navController: NavHostController) {
     var expanded by remember { mutableStateOf(false) }
     val selectedView = mainViewModel.selectedView
 
@@ -24,13 +25,6 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
-
-        Text(
-            text = "Welcome to Shift Planning App",
-            style = MaterialTheme.typography.headlineMedium
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
 
 
         //==================================================== only for testing =======================================================/
@@ -62,12 +56,12 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
 
         // Load selected component
         when (selectedView) {
-            "Home" -> HomeView(mainViewModel)
-            "Login" -> LoginView(mainViewModel)
-            "Register" -> RegisterView(mainViewModel)
-            "Profile" -> ProfileView(mainViewModel)
-            "Calendar" -> CalendarView(mainViewModel)
-            "ShiftOverview" -> ShiftOverviewView(mainViewModel)
+            "Home" -> HomeView(mainViewModel,navController)
+            "Login" -> LoginView(mainViewModel,navController)
+            "Register" -> RegisterView(mainViewModel,navController)
+            "Profile" -> ProfileView(mainViewModel,navController)
+            "Calendar" -> CalendarView(mainViewModel,navController)
+            "ShiftOverview" -> ShiftOverviewView(mainViewModel,navController)
         }
     }
 }

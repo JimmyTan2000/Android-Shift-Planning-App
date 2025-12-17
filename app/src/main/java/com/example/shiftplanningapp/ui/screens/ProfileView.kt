@@ -13,11 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun ProfileView(vm: MainViewModel) {
+fun ProfileView(vm: MainViewModel,navController: NavHostController) {
     val user = vm.loggedInUser
 
     Column(Modifier.fillMaxSize().background(Color.White)) {

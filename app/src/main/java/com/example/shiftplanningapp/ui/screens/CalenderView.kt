@@ -7,11 +7,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.viewmodel.TimeSlot
 
 @Composable
-fun CalendarView(vm: MainViewModel) {
+fun CalendarView(vm: MainViewModel,navController: NavHostController) {
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Text("Calendar Screen", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
