@@ -67,6 +67,7 @@ fun MainView(mainViewModel: MainViewModel = viewModel()) {
             "Register" -> RegisterView(mainViewModel)
             "Profile" -> ProfileView(mainViewModel)
             "Calendar" -> CalendarView(mainViewModel)
+            "ShiftOverview" -> ShiftOverviewView(mainViewModel)
         }
     }
 }

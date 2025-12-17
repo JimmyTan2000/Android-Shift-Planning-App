@@ -18,7 +18,7 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
 fun BottomIconRow(vm: MainViewModel) {
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
         // Bottom Left - Calendar Button
         IconButton(
             onClick = { vm.selectedView = "Calendar" },

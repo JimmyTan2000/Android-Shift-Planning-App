@@ -38,6 +38,6 @@ fun ShiftOverviewView(vm: MainViewModel) {
                 .padding(horizontal = 8.dp)
         )
 
-        BottomIconRow(vm)
+      BottomIconRow(vm)
     }
 }
