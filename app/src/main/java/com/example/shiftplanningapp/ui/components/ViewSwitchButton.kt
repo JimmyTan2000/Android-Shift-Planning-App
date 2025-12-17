@@ -21,7 +21,10 @@ fun ViewSwitchButton(
         NavRoutes.Home,
         NavRoutes.Calendar,
         NavRoutes.Profile,
-        NavRoutes.ShiftOverview
+        NavRoutes.ShiftOverview,
+        NavRoutes.Login,
+        NavRoutes.PasswordReset,
+        NavRoutes.Register
     )
 
     val currentRoute =
