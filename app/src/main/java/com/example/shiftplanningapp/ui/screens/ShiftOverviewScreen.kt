@@ -19,7 +19,7 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 import org.threeten.bp.YearMonth
 
 @Composable
-fun ShiftOverviewView(vm: MainViewModel,navController: NavHostController) {
+fun ShiftOverviewScreen(vm: MainViewModel,navController: NavHostController) {
     var currentMonth by remember { mutableStateOf(YearMonth.now()) }
 
     Column(Modifier.fillMaxSize()) {

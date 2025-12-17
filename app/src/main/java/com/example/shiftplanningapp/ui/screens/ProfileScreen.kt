@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 // IMPORT THESE TO FIX ERRORS
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -18,7 +17,7 @@ import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun ProfileView(vm: MainViewModel,navController: NavHostController) {
+fun ProfileScreen(vm: MainViewModel,navController: NavHostController) {
     val user = vm.loggedInUser
 
     Column(Modifier.fillMaxSize().background(Color.White)) {

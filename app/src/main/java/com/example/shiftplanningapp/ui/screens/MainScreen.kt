@@ -14,7 +14,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 
 @Composable
-fun MainView(mainViewModel: MainViewModel = viewModel(),navController: NavHostController) {
+fun MainScreen(mainViewModel: MainViewModel = viewModel(),navController: NavHostController) {
     var expanded by remember { mutableStateOf(false) }
     val selectedView = mainViewModel.selectedView
 

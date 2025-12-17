@@ -10,11 +10,12 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 @Composable
 fun AppNavGraph(navController: NavHostController, mainViewModel: MainViewModel) {
     NavHost(navController = navController, startDestination = NavRoutes.Login) {
-        composable(NavRoutes.Home) { HomeView(mainViewModel, navController) }
-        composable(NavRoutes.Login) { LoginView(mainViewModel, navController) }
-        composable(NavRoutes.Register) { RegisterView(mainViewModel, navController) }
-        composable(NavRoutes.Profile) { ProfileView(mainViewModel, navController) }
-        composable(NavRoutes.Calendar) { CalendarView(mainViewModel, navController) }
-        composable(NavRoutes.ShiftOverview) { ShiftOverviewView(mainViewModel, navController) }
+        composable(NavRoutes.Home) { HomeScreen(mainViewModel, navController) }
+        composable(NavRoutes.Login) { LoginScreen(mainViewModel, navController) }
+        composable(NavRoutes.Register) { RegisterScreen(mainViewModel, navController) }
+        composable(NavRoutes.Profile) { ProfileScreen(mainViewModel, navController) }
+        composable(NavRoutes.Calendar) { CalendarScreen(mainViewModel, navController) }
+        composable(NavRoutes.ShiftOverview) { ShiftOverviewScreen(mainViewModel, navController) }
+        composable(NavRoutes.PasswordReset) { PasswordResetScreen(mainViewModel,navController) }
     }
 }

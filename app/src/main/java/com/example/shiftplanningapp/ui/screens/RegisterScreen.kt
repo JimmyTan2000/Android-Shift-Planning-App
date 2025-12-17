@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
@@ -20,7 +19,7 @@ import com.example.shiftplanningapp.viewmodel.Role
 
 
 @Composable
-fun RegisterView(mainVM: MainViewModel,navController: NavHostController) {
+fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
     var email by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }

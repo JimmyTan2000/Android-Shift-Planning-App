@@ -2,7 +2,6 @@ package com.example.shiftplanningapp.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,7 +14,7 @@ import com.example.shiftplanningapp.ui.components.appLogo
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun LoginView(vm: MainViewModel,navController: NavHostController) {
+fun LoginScreen(vm: MainViewModel,navController: NavHostController) {
 
     Column(
         Modifier.fillMaxSize().padding(16.dp).background(Color.White),
@@ -30,6 +29,6 @@ fun LoginView(vm: MainViewModel,navController: NavHostController) {
 
         Spacer(Modifier.height(40.dp))
 
-        LoginCard(vm)
+        LoginCard(vm,navController)
     }
 }

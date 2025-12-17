@@ -12,7 +12,7 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.viewmodel.TimeSlot
 
 @Composable
-fun CalendarView(vm: MainViewModel,navController: NavHostController) {
+fun CalendarScreen(vm: MainViewModel,navController: NavHostController) {
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Text("Calendar Screen", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))

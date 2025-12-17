@@ -2,11 +2,8 @@ package com.example.shiftplanningapp.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.CalendarToday
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -21,7 +18,7 @@ import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun HomeView(vm: MainViewModel,navController: NavHostController) {
+fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
     Box(Modifier.fillMaxSize().background(Color.White)) {
         // Top Bar
         TopBar(
