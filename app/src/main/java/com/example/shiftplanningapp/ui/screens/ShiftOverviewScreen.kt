@@ -15,6 +15,7 @@ import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.CalendarGrid
 import com.example.shiftplanningapp.ui.components.MonthSelector
 import com.example.shiftplanningapp.ui.components.TopBar
+import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import org.threeten.bp.YearMonth
 
@@ -23,6 +24,8 @@ fun ShiftOverviewScreen(vm: MainViewModel,navController: NavHostController) {
     var currentMonth by remember { mutableStateOf(YearMonth.now()) }
 
     Column(Modifier.fillMaxSize()) {
+
+
 
         TopBar(showBack = true, title = "Shift Overview")
 

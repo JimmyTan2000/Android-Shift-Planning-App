@@ -15,11 +15,14 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.TopBar
+import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
 fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
     Box(Modifier.fillMaxSize().background(Color.White)) {
+
+
         // Top Bar
         TopBar(
             showBack = false,

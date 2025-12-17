@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
+import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.viewmodel.Role
 
@@ -32,6 +33,8 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
         Modifier.fillMaxSize().background(Color.White),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
+
         // TopBar with back arrow
         TopBar(showBack = true, title = "Register",onBack = { mainVM.selectedView = "Login"})
         Spacer(Modifier.height(30.dp))
