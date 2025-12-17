@@ -7,10 +7,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun LoginCard(mainVM: MainViewModel) {
+fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
 
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -64,7 +66,8 @@ fun LoginCard(mainVM: MainViewModel) {
     //====================================== Buttons ========================================/
             // Login button
             Button(
-                onClick = { //TODO
+                onClick = { //TODO: implement LoginSuccess()
+                    navController.navigate(NavRoutes.Home)
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(
@@ -85,7 +88,7 @@ fun LoginCard(mainVM: MainViewModel) {
             // Reset password button
             TextButton(
                 onClick = {
-                    //TODO
+                    navController.navigate(NavRoutes.PasswordReset)
                 }
             ) {
                 Text(
@@ -103,7 +106,7 @@ fun LoginCard(mainVM: MainViewModel) {
             // Register button
             Button(
                 onClick = {
-//TODO:
+                navController.navigate(NavRoutes.Register)
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(
