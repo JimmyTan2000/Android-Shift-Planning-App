@@ -29,6 +29,15 @@ fun CalendarGrid(
     val startOffset = (firstDayOfMonth.dayOfWeek.value + 6) % 7
     val totalDays = month.lengthOfMonth()
 
+
+    // Previous month info
+    val prevMonth = month.minusMonths(1)
+    val prevMonthDays = prevMonth.lengthOfMonth()
+
+    // Next month info
+    val nextMonth = month.plusMonths(1)
+    val totalCells = 42 // 6x7
+
     Column(modifier) {
 
         // Header row
@@ -45,16 +54,27 @@ fun CalendarGrid(
             }
         }
 
-        val totalCells = 42
-        for (row in 0 until totalCells step 7) {
-            Row(Modifier.fillMaxWidth()) {
+
+        for (row in 0 until totalCells step 7) { //increment by 7
+            Row(Modifier
+                .fillMaxWidth()
+                .weight(1f)) {
                 for (col in 0 until 7) {
                     val cellIndex = row + col
                     val dayNumber = cellIndex - startOffset + 1
 
+                    val (displayDay, isCurrentMonth) = when {
+                        dayNumber < 1 -> Pair(prevMonthDays + dayNumber, false)   // days from previous month
+                        dayNumber > totalDays -> Pair(dayNumber - totalDays, false) // days from next month
+                        else -> Pair(dayNumber, true) // current month
+                    }
+
                     CalendarCell(
-                        day = if (dayNumber in 1..totalDays) dayNumber else null,
-                        modifier = Modifier.weight(1f)
+                        day = displayDay,
+                        isCurrentMonth = isCurrentMonth,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
                     )
                 }
             }
@@ -65,6 +85,7 @@ fun CalendarGrid(
 @Composable
 private fun CalendarCell(
     day: Int?,
+    isCurrentMonth: Boolean=true,
     modifier: Modifier
 ) {
     Box(
@@ -75,7 +96,11 @@ private fun CalendarCell(
         contentAlignment = Alignment.TopStart
     ) {
         if (day != null) {
-            Text(day.toString(), fontSize = 14.sp)
+            Text(day.toString(),
+                fontSize = 14.sp,
+                //show  non current-month days as Gray
+                color = if (isCurrentMonth) Color.Black else Color.Gray
+                )
         }
     }
 }
