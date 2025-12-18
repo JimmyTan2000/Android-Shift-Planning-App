@@ -20,8 +20,14 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
 fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
-    Box(Modifier.fillMaxSize().background(Color.White)) {
 
+
+
+
+    Column(Modifier.fillMaxWidth().background(Color.White)) {
+
+
+        ViewSwitchButton(navController)
 
         // Top Bar
         TopBar(
@@ -31,9 +37,15 @@ fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
 
 
         // Center Content
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ){
 
-            // Logo
+            // Logo (Box for overlapping feature)
             Box(
                 modifier = Modifier.size(100.dp).background(Color.Transparent),
                 contentAlignment = Alignment.Center
@@ -46,8 +58,11 @@ fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
 
             // FIX: loggedInUser is just a String, so we use it directly.
             Text("Welcome, ${vm.loggedInUser}", fontSize = 28.sp)
+
+
         }
 
-        BottomIconRow(vm)
+        BottomIconRow(vm,navController)
+
     }
 }

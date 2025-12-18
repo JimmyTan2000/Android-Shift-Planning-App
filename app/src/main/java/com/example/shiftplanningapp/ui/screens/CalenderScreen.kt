@@ -15,6 +15,7 @@ import com.example.shiftplanningapp.viewmodel.TimeSlot
 @Composable
 fun CalendarScreen(vm: MainViewModel,navController: NavHostController) {
 
+    ViewSwitchButton(navController)
 }
 
 

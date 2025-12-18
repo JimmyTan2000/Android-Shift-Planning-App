@@ -11,4 +11,5 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 @Composable
 fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
 
+    ViewSwitchButton(navController)
 }

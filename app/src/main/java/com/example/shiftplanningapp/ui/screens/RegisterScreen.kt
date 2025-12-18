@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.ui.components.ViewSwitchButton
@@ -36,7 +37,7 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
 
 
         // TopBar with back arrow
-        TopBar(showBack = true, title = "Register",onBack = { mainVM.selectedView = "Login"})
+        TopBar(showBack = true, title = "Register",onBack = {navController.navigate(NavRoutes.Login)})
         Spacer(Modifier.height(30.dp))
 
 
@@ -69,7 +70,7 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
             // Confirm button
             Button(
                 onClick = { /* TODO: Backend registration logic */
-                mainVM.selectedView="Login"
+                navController.navigate(NavRoutes.Login)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                 modifier = Modifier.fillMaxWidth()

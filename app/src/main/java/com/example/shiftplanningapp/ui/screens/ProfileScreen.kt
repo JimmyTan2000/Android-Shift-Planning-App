@@ -25,6 +25,7 @@ fun ProfileScreen(vm: MainViewModel,navController: NavHostController) {
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
 
+        ViewSwitchButton(navController)
         // Top Bar
         TopBar(
             showBack = true,

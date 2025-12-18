@@ -9,19 +9,22 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.NavigationRail
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun BottomIconRow(vm: MainViewModel) {
+fun BottomIconRow(vm: MainViewModel,navController: NavHostController) {
     Box(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
         // Bottom Left - Calendar Button
         IconButton(
-            onClick = { vm.selectedView = "Calendar" },
+            onClick = { navController.navigate(NavRoutes.Calendar)  },
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .padding(32.dp)
@@ -33,7 +36,7 @@ fun BottomIconRow(vm: MainViewModel) {
 
         // Bottom Center - Shift Overview
         IconButton(
-            onClick = { vm.selectedView = "ShiftOverview" },
+            onClick = { navController.navigate(NavRoutes.ShiftOverview) },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 32.dp)
@@ -45,7 +48,7 @@ fun BottomIconRow(vm: MainViewModel) {
 
         // Bottom Right - Profile Button
         IconButton(
-            onClick = { vm.selectedView = "Profile" },
+            onClick = { navController.navigate(NavRoutes.Profile) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(32.dp)
