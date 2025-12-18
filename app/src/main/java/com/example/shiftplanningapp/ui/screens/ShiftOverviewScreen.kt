@@ -11,10 +11,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.CalendarGrid
 import com.example.shiftplanningapp.ui.components.MonthSelector
 import com.example.shiftplanningapp.ui.components.TopBar
+import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import org.threeten.bp.YearMonth
 
@@ -24,7 +26,9 @@ fun ShiftOverviewScreen(vm: MainViewModel,navController: NavHostController) {
 
     Column(Modifier.fillMaxSize()) {
 
-        TopBar(showBack = true, title = "Shift Overview")
+
+
+        TopBar(showBack = true, title = "Shift Overview",{navController.navigate(NavRoutes.Home)})
 
         MonthSelector(
             month = currentMonth,
@@ -39,6 +43,6 @@ fun ShiftOverviewScreen(vm: MainViewModel,navController: NavHostController) {
                 .padding(horizontal = 8.dp)
         )
 
-      BottomIconRow(vm)
+      BottomIconRow(vm,navController)
     }
 }

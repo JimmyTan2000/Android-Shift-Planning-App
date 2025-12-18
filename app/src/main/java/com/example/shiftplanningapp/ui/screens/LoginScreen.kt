@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.LoginCard
 import com.example.shiftplanningapp.ui.components.TopBar
+import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.ui.components.appLogo
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
@@ -21,6 +22,10 @@ fun LoginScreen(vm: MainViewModel,navController: NavHostController) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
+
+        ViewSwitchButton(navController)
+        Spacer(Modifier.height(40.dp))
+
         TopBar(showBack = false, title = "Login")
 
         Spacer(Modifier.height(40.dp))

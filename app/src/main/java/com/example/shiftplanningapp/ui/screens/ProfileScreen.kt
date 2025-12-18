@@ -13,19 +13,24 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.TopBar
+import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
 fun ProfileScreen(vm: MainViewModel,navController: NavHostController) {
     val user = vm.loggedInUser
 
+
     Column(Modifier.fillMaxSize().background(Color.White)) {
+
+        ViewSwitchButton(navController)
         // Top Bar
         TopBar(
             showBack = true,
             title = "Shift Planner",
-            onBack = { vm.selectedView = "Home" }
+            onBack = { navController.navigate(NavRoutes.Home) }
         )
 
 
@@ -40,7 +45,7 @@ fun ProfileScreen(vm: MainViewModel,navController: NavHostController) {
             Spacer(Modifier.height(40.dp))
 
             Button(
-                onClick = { vm.selectedView = "PasswordReset" },
+                onClick = { navController.navigate(NavRoutes.PasswordReset)},
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                 modifier = Modifier.width(200.dp)
             ) { Text("Change Password") }
@@ -49,7 +54,7 @@ fun ProfileScreen(vm: MainViewModel,navController: NavHostController) {
 
             Button(
                 onClick = {
-                    vm.selectedView = "Login"
+                    navController.navigate(NavRoutes.Login)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F)),
                 modifier = Modifier.width(200.dp)

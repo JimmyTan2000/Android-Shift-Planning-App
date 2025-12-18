@@ -8,7 +8,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.shiftplanningapp.navigation.AppNavGraph
-import com.example.shiftplanningapp.ui.screens.MainView
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.jakewharton.threetenabp.AndroidThreeTen
 
