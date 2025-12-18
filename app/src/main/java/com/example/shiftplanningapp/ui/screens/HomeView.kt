@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
@@ -46,22 +47,6 @@ fun HomeView(vm: MainViewModel) {
             Text("Welcome, ${vm.loggedInUser}", fontSize = 28.sp)
         }
 
-        // Bottom Left - Calendar Button
-        IconButton(
-            onClick = { vm.selectedView = "Calendar" },
-            modifier = Modifier.align(Alignment.BottomStart).padding(32.dp)
-                .background(Color.LightGray, RoundedCornerShape(8.dp)).size(60.dp)
-        ) {
-            Icon(Icons.Default.CalendarToday, contentDescription = "Calendar")
-        }
-
-        // Bottom Right - Profile Button
-        IconButton(
-            onClick = { vm.selectedView = "Profile" },
-            modifier = Modifier.align(Alignment.BottomEnd).padding(32.dp)
-                .background(Color.LightGray, RoundedCornerShape(8.dp)).size(60.dp)
-        ) {
-            Icon(Icons.Default.Person, contentDescription = "Profile")
-        }
+        BottomIconRow(vm)
     }
 }
