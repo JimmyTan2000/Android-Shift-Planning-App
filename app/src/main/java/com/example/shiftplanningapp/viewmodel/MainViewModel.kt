@@ -16,12 +16,7 @@ data class CalendarDay(
 )
 
 class MainViewModel : ViewModel() {
-    var selectedView by mutableStateOf("Login")
-    val views = listOf("Home","Login","Register","Profile", "Calendar","ShiftOverview")
-    val finishedViews = setOf("Home","Login","Profile","Register","ShiftOverview")
 
-    fun displayName(view: String) = if (finishedViews.contains(view)) "[x]$view" else view
-    fun selectView(view: String) { if (views.contains(view)) selectedView = view }
 
     // Dummy user for testing
     var loggedInUser by mutableStateOf("Jimmy")
