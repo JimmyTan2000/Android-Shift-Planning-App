@@ -24,3 +24,4 @@ local.properties
 /.idea/runConfigurations.xml
 /.idea/vcs.xml
 /.idea/deviceManager.xml
+.idea/markdown.xml

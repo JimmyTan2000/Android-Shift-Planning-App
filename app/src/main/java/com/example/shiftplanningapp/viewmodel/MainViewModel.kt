@@ -4,15 +4,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.runtime.mutableStateMapOf
 
 enum class Role { USER, ADMIN }
 enum class ShiftStatus { PENDING, APPROVED }
 enum class TimeSlot { MORNING, AFTERNOON }
 
 data class ShiftEntry(val username: String, var status: ShiftStatus)
+//data class CalendarDay(
+//    val dayName: String,
+//    val shifts: MutableMap<Int, MutableMap<TimeSlot, MutableList<ShiftEntry>>> = mutableMapOf()
+//)
 data class CalendarDay(
     val dayName: String,
-    val shifts: MutableMap<Int, MutableMap<TimeSlot, MutableList<ShiftEntry>>> = mutableMapOf()
+    // New: SnapshotStateMap - Compose watches this for changes
+    val shifts: SnapshotStateMap<Int, MutableMap<TimeSlot, MutableList<ShiftEntry>>> = mutableStateMapOf()
 )
 
 class MainViewModel : ViewModel() {
@@ -34,16 +41,32 @@ class MainViewModel : ViewModel() {
 
     fun applyShift(dayIndex: Int, slot: TimeSlot) {
         val day = calendarDays[dayIndex]
-        if (day.shifts[currentWeekOffset] == null) day.shifts[currentWeekOffset] = mutableMapOf()
-        if (day.shifts[currentWeekOffset]!![slot] == null) day.shifts[currentWeekOffset]!![slot] = mutableListOf()
-        val list = day.shifts[currentWeekOffset]!![slot]!!
+
+        // Ensure the map for this week exists
+        if (!day.shifts.containsKey(currentWeekOffset)) {
+            day.shifts[currentWeekOffset] = mutableStateMapOf()
+        }
+
+        val weekMap = day.shifts[currentWeekOffset]!!
+
+        // Ensure the list for this slot exists
+        if (!weekMap.containsKey(slot)) {
+            weekMap[slot] = mutableListOf()
+        }
+
+        val list = weekMap[slot]!!
+
+        // Add the shift if not already present
         if (list.none { it.username == loggedInUser }) {
             list.add(ShiftEntry(loggedInUser, ShiftStatus.PENDING))
-        }
-    }
 
-    fun approveShift(dayIndex: Int, slot: TimeSlot, username: String) {
-        val list = calendarDays[dayIndex].shifts[currentWeekOffset]?.get(slot) ?: return
-        list.find { it.username == username }?.status = ShiftStatus.APPROVED
+            // KEY FIX: Force Compose to see the update by re-setting the value.
+            // (Compose observes the map key. Since MutableList isn't observable,
+            // re-assigning it into the map triggers the update notification).
+            weekMap[slot] = list
+
+            // Trigger outer map update just in case
+            day.shifts[currentWeekOffset] = weekMap
+        }
     }
 }
