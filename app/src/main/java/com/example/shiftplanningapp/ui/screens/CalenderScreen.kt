@@ -7,10 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,18 +19,34 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.BottomIconRow
+import com.example.shiftplanningapp.ui.components.MonthSelector
+import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.viewmodel.ShiftStatus
 import com.example.shiftplanningapp.viewmodel.TimeSlot
+import org.threeten.bp.DayOfWeek
+import org.threeten.bp.LocalDate
+import org.threeten.bp.YearMonth
+import org.threeten.bp.format.TextStyle
+import org.threeten.bp.temporal.ChronoUnit
+import java.util.Locale
 
 @Composable
 fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
-    // State to track the selected day (0 to 4 based on VM dummy data)
+
+    // Fixed: Switched to LocalDate so we don't get negative days anymore
+    // Anchoring to Monday since we only show the 5-day view
+    val initialMonday = remember { LocalDate.now().with(DayOfWeek.MONDAY) }
+    var currentMonday by remember { mutableStateOf(initialMonday) }
+
+    // 0 = Monday, 4 = Friday
     var selectedDayIndex by remember { mutableIntStateOf(0) }
 
-    // Fake date calculation base to match sketch (starts at 15)
-    // We add the vm.currentWeekOffset * 7 to simulate moving weeks
-    val baseDate = 15 + (vm.currentWeekOffset * 7)
+    // Syncing the date back to VM's int offset so the data loading logic still works
+    LaunchedEffect(currentMonday) {
+        val weeksBetween = ChronoUnit.WEEKS.between(initialMonday, currentMonday).toInt()
+        vm.currentWeekOffset = weeksBetween
+    }
 
     Column(
         Modifier
@@ -42,86 +54,49 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
             .background(Color.White)
     ) {
 
-        // 1. Top Bar (Custom to match Sketch: Arrow + Title)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = { navController.navigate(NavRoutes.Home) }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", modifier = Modifier.size(32.dp))
-            }
-            Text(
-                text = "Shift Planning",
-                fontSize = 22.sp,
-                modifier = Modifier.padding(start = 8.dp)
-            )
-        }
+        TopBar(
+            showBack = true,
+            title = "Shift Planning",
+            onBack = { navController.navigate(NavRoutes.Home) }
+        )
 
-        // 2. Month/Year Selector Row
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = { vm.currentWeekOffset-- }) {
-                Icon(Icons.Default.ChevronLeft, contentDescription = "Prev", modifier = Modifier.size(40.dp))
-            }
+        // Reusing the selector from ShiftOverview, clicking arrows moves by 1 week now
+        MonthSelector(
+            month = YearMonth.from(currentMonday),
+            onPrev = { currentMonday = currentMonday.minusWeeks(1) },
+            onNext = { currentMonday = currentMonday.plusWeeks(1) }
+        )
 
-            // Date Box: [ 12 | 2025 ]
-            Row(
-                modifier = Modifier
-                    .border(2.dp, Color.Black)
-                    .padding(vertical = 4.dp, horizontal = 12.dp)
-            ) {
-                Text("12", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.width(12.dp))
-                // Vertical separator line
-                Box(
-                    Modifier
-                        .width(2.dp)
-                        .height(24.dp)
-                        .background(Color.Black)
-                )
-                Spacer(Modifier.width(12.dp))
-                Text("2025", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            }
+        Spacer(Modifier.height(8.dp))
 
-            IconButton(onClick = { vm.currentWeekOffset++ }) {
-                Icon(Icons.Default.ChevronRight, contentDescription = "Next", modifier = Modifier.size(40.dp))
-            }
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        // 3. Weekly Strip (Days Row)
+        // Weekly strip
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceAround
         ) {
-            // MainViewModel only provides 5 days (Mon-Fri) in dummy data
-            vm.calendarDays.forEachIndexed { index, day ->
-                val dateNum = baseDate + index
-                val isSelected = index == selectedDayIndex
+            // Loop Mon-Fri
+            for (i in 0..4) {
+                val date = currentMonday.plusDays(i.toLong())
+                val dayNum = date.dayOfMonth
+                val dayName = date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()) // Mon, Tue...
+                val isSelected = i == selectedDayIndex
 
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.clickable { selectedDayIndex = index }
+                    modifier = Modifier.clickable { selectedDayIndex = i }
                 ) {
                     Text(
-                        text = day.dayName.first().toString(), // M, T, W...
+                        text = dayName.first().toString(),
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(4.dp))
 
-                    // Circle for the date number
+                    // Date circle
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(36.dp)
-                            // Red border if selected, transparent otherwise
                             .border(
                                 width = if (isSelected) 2.dp else 0.dp,
                                 color = if (isSelected) Color.Red else Color.Transparent,
@@ -129,7 +104,7 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
                             )
                     ) {
                         Text(
-                            text = "$dateNum",
+                            text = "$dayNum",
                             fontSize = 18.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                         )
@@ -140,7 +115,7 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
 
         HorizontalDivider(modifier = Modifier.padding(top = 16.dp), thickness = 1.dp, color = Color.Black)
 
-        // 4. Shift List for Selected Day
+        // Shift List
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -148,10 +123,12 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
         ) {
             val currentDay = vm.calendarDays.getOrNull(selectedDayIndex)
 
-            if (currentDay != null) {
-                val dateDisplay = "${baseDate + selectedDayIndex}"
+            // display correct date number on the card
+            val selectedDate = currentMonday.plusDays(selectedDayIndex.toLong())
+            val dateDisplay = "${selectedDate.dayOfMonth}"
 
-                // Morning Shift Card
+            if (currentDay != null) {
+                // Morning
                 ShiftCard(
                     dateNum = dateDisplay,
                     dayName = currentDay.dayName,
@@ -164,7 +141,7 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
 
                 Spacer(Modifier.height(32.dp))
 
-                // Night Shift Card (Mapped to AFTERNOON in VM)
+                // Night
                 ShiftCard(
                     dateNum = dateDisplay,
                     dayName = currentDay.dayName,
@@ -177,7 +154,6 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
             }
         }
 
-        // 5. Bottom Navigation
         BottomIconRow(vm, navController)
     }
 }
@@ -192,18 +168,17 @@ fun ShiftCard(
     dayIndex: Int,
     vm: MainViewModel
 ) {
-    // Check shift status for loggedInUser
+    // Check status
     val shifts = vm.getShifts(dayIndex, slot)
     val myShift = shifts.find { it.username == vm.loggedInUser }
     val isApproved = myShift?.status == ShiftStatus.APPROVED
     val isPending = myShift?.status == ShiftStatus.PENDING
 
-    // Styling based on status (Green if Approved, Black/White default)
     val cardBorderColor = if (isApproved) Color(0xFF2E7D32) else Color.Black
     val cardBgColor = if (isApproved) Color(0xFFF1F8E9) else Color.White
 
     Row(modifier = Modifier.fillMaxWidth()) {
-        // Left Column: Date and Day name
+        // Date info left
         Column(
             modifier = Modifier.width(60.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -214,7 +189,7 @@ fun ShiftCard(
 
         Spacer(Modifier.width(8.dp))
 
-        // Right Column: The Shift Box
+        // Shift Box right
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -227,19 +202,18 @@ fun ShiftCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Shift Info
+                // Info
                 Column {
                     Text(text = shiftTitle, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     Spacer(Modifier.height(4.dp))
                     Text(text = timeRange, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
 
-                // Action Button or Status Badge
+                // Status or Button
                 if (isApproved) {
-                    // Approved Badge (Green Box)
                     Box(
                         modifier = Modifier
-                            .background(Color(0xFF2E7D32)) // Green background
+                            .background(Color(0xFF2E7D32))
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
                         Text("Approved", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -247,7 +221,6 @@ fun ShiftCard(
                 } else if (isPending) {
                     Text("Pending...", color = Color.Gray, fontStyle = FontStyle.Italic)
                 } else {
-                    // Apply Button
                     OutlinedButton(
                         onClick = { vm.applyShift(dayIndex, slot) },
                         shape = RoundedCornerShape(4.dp),
