@@ -8,6 +8,7 @@ object UserRepository {
     // CHANGED: Use 'mutableListOf' so we can modify the data at runtime
     private val users = mutableListOf(
         User("Jimmy", Role.USER, "user123"),
+        User("Jiacheng", Role.USER, "user223"),
         User("Boss", Role.ADMIN, "admin123")
     )
 
