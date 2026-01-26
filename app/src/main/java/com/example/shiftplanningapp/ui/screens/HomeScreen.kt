@@ -15,26 +15,17 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 
 @Composable
-fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
-
-
-
+fun HomeScreen(vm: MainViewModel, navController: NavHostController) {
 
     Column(Modifier.fillMaxWidth().background(Color.White)) {
-
-
-        ViewSwitchButton(navController)
-
         // Top Bar
         TopBar(
             showBack = false,
             title = "Shift Planner"
         )
-
 
         // Center Content
         Column(
@@ -43,7 +34,7 @@ fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
                 .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
-        ){
+        ) {
 
             // Logo (Box for overlapping feature)
             Box(
@@ -56,13 +47,9 @@ fun HomeScreen(vm: MainViewModel,navController: NavHostController) {
 
             Spacer(Modifier.height(30.dp))
 
-            // FIX: loggedInUser is just a String, so we use it directly.
             Text("Welcome, ${vm.loggedInUser}", fontSize = 28.sp)
-
-
         }
 
-        BottomIconRow(vm,navController)
-
+        BottomIconRow(vm, navController)
     }
 }

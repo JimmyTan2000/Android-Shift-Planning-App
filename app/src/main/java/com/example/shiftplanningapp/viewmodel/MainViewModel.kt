@@ -18,12 +18,9 @@ import androidx.compose.runtime.mutableStateListOf
 class MainViewModel : ViewModel() {
 
     // 1. Initialize Current User
-    // We fetch "Jimmy" from our new UserRepository so the app starts logged in.
-    var currentUser by mutableStateOf<User?>(UserRepository.getUser("Jimmy"))
+    var currentUser by mutableStateOf<User?>(null)
 
     // 2. Compatibility Getters
-    // These allow existing HomeScreen and ShiftCard to keep working
-    // without having to rewrite them to handle the full User object yet.
     val loggedInUser: String
         get() = currentUser?.username ?: "Guest"
 
@@ -32,7 +29,6 @@ class MainViewModel : ViewModel() {
 
 
     // 3. Calendar Data
-    // The classes for this (CalendarDay, ShiftEntry) are now imported from the 'model' package.
     val calendarDays = listOf(
         CalendarDay("Mon"),
         CalendarDay("Tue"),
@@ -69,9 +65,6 @@ class MainViewModel : ViewModel() {
         val newWeekMap = oldWeekMap.toMutableMap()
 
         // 3. Create a NEW List (The content)
-        // Instead of grabbing the old list directly, we make a copy (.toMutableList())
-        // This generates a brand new memory address for the list.
-        // Reason: without this, compose doesn't redraw if the memory address hasn't changed = no automatic UI update.
         val oldList = newWeekMap[slot] ?: emptyList()
         val newList = oldList.toMutableList()
 
@@ -83,8 +76,6 @@ class MainViewModel : ViewModel() {
             newWeekMap[slot] = newList
 
             // 6. Put the NEW Map into the State
-            // Now everything (Map AND List) has a new memory address.
-            // Compose has no choice but to redraw.
             day.shifts[currentWeekOffset] = newWeekMap
 
             refreshPendingRequests()

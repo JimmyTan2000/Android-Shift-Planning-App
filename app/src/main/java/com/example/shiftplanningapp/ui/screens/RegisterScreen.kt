@@ -16,14 +16,11 @@ import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.model.Role
 
-
 @Composable
-fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
-//    var email by remember { mutableStateOf("") }
+fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
@@ -36,12 +33,10 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-
         // TopBar with back arrow
-        TopBar(showBack = true, title = "Register",onBack = {navController.navigate(NavRoutes.Login)})
+        TopBar(showBack = true, title = "Register", onBack = { navController.navigate(NavRoutes.Login) })
+
         Spacer(Modifier.height(30.dp))
-
-
 
         Column(modifier = Modifier.padding(32.dp)) {
             AppTextField(value = username, onValueChange = { username = it }, label = "Username")
@@ -97,8 +92,6 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
     }
 }
 
-
-//TODO: create classes for User/Role etc.
 @Composable
 fun RoleDropdown(
     selectedRole: Role,
