@@ -19,7 +19,7 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 @Composable
 fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
 
-    var email by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
     var rePass by remember { mutableStateOf("") }
     val context = LocalContext.current
@@ -37,9 +37,9 @@ fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
 
         Column(Modifier.padding(32.dp)) {
             OutlinedTextField(
-                value = email,
-                onValueChange = { email = it },
-                label = { Text("Email address") },
+                value = username,
+                onValueChange = { username = it },
+                label = { Text("Username") },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = true
             )
@@ -70,7 +70,7 @@ fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
                         // CHANGED: Call the real function in ViewModel
                         // Note: passing 'email' variable because that's the text field name,
                         // but we should type the username "Jimmy" there.
-                        val success = vm.resetPassword(email, pass)
+                        val success = vm.resetPassword(username, pass)
 
                         if (success) {
                             Toast.makeText(context, "Password updated successfully!", Toast.LENGTH_SHORT).show()

@@ -22,7 +22,7 @@ import com.example.shiftplanningapp.model.Role
 
 @Composable
 fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
-    var email by remember { mutableStateOf("") }
+//    var email by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
@@ -44,8 +44,8 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
 
         Column(modifier = Modifier.padding(32.dp)) {
             //4 TextFields
-            AppTextField(value = email, onValueChange = { email = it }, label = "Email")
-            Spacer(Modifier.height(8.dp))
+//            AppTextField(value = email, onValueChange = { email = it }, label = "Email")
+//            Spacer(Modifier.height(8.dp))
 
             AppTextField(value = username, onValueChange = { username = it }, label = "Username")
             Spacer(Modifier.height(8.dp))

@@ -14,7 +14,7 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 @Composable
 fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
 
-    var email by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
@@ -36,10 +36,10 @@ fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
             //============================= Text Fields ================================/
             // Email field
             AppTextField(
-                value = email,
-                onValueChange = { email = it },
+                value = username,
+                onValueChange = { username = it },
                 label =
-                    "Email"
+                    "Username"
             )
 
             Spacer(
@@ -69,7 +69,7 @@ fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
                 onClick = {
                     // Try to log in with the text from the fields
                     // Note: We use the 'email' variable as the username for now (e.g., enter "Jimmy")
-                    val success = mainVM.login(email, password)
+                    val success = mainVM.login(username, password)
 
                     if (success) {
                         // clear errors and navigate
