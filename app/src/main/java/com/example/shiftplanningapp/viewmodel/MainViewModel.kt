@@ -21,7 +21,7 @@ class MainViewModel : ViewModel() {
 
     // 2. Compatibility Getters
     // These allow your existing HomeScreen and ShiftCard to keep working
-    // without you having to rewrite them to handle the full User object yet.
+    // without having to rewrite them to handle the full User object yet.
     val loggedInUser: String
         get() = currentUser?.username ?: "Guest"
 
@@ -88,5 +88,9 @@ class MainViewModel : ViewModel() {
             return true
         }
         return false
+    }
+
+    fun resetPassword(username: String, newPass: String): Boolean {
+        return UserRepository.updatePassword(username, newPass)
     }
 }

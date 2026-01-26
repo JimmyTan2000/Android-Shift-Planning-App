@@ -65,15 +65,18 @@ fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
             Button(
                 onClick = {
                     if (pass != rePass) {
-                        Toast.makeText(context, "Passwords mismatch", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
                     } else {
-                        // Simulated success
-                        val success = true
+                        // CHANGED: Call the real function in ViewModel
+                        // Note: passing 'email' variable because that's the text field name,
+                        // but we should type the username "Jimmy" there.
+                        val success = vm.resetPassword(email, pass)
+
                         if (success) {
-                            Toast.makeText(context, "Password updated", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "Password updated successfully!", Toast.LENGTH_SHORT).show()
                             navController.navigate(NavRoutes.Login)
                         } else {
-                            Toast.makeText(context, "Email not found", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "User not found. (Try 'Jimmy')", Toast.LENGTH_SHORT).show()
                         }
                     }
                 },
