@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Shift Planning App"
 include(":app")
- 
+include(":Server")
