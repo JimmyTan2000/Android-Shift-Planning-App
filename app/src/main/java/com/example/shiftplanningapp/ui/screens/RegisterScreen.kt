@@ -83,7 +83,7 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
                             Toast.makeText(context, "Account created successfully", Toast.LENGTH_SHORT).show()
                             navController.navigate(NavRoutes.Login)
                         } else {
-                            // [REQUESTED FEATURE] Handle duplicate user
+                            // Handle duplicate user
                             Toast.makeText(context, "Username already exists in the database", Toast.LENGTH_SHORT).show()
                         }
                     }

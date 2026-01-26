@@ -68,7 +68,6 @@ fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
             Button(
                 onClick = {
                     // Try to log in with the text from the fields
-                    // Note: We use the 'email' variable as the username for now (e.g., enter "Jimmy")
                     val success = mainVM.login(username, password)
 
                     if (success) {

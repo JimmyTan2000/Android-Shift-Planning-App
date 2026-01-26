@@ -74,7 +74,7 @@ fun CalendarGrid(
                     val dayIdx = cellDate.dayOfWeek.value - 1
 
                     var morningStatus: ShiftStatus? = null
-                    var afternoonStatus: ShiftStatus? = null
+                    var nightStatus: ShiftStatus? = null
 
                     if (dayIdx in 0..4) {
                         val dayData = vm.calendarDays.getOrNull(dayIdx)
@@ -84,7 +84,7 @@ fun CalendarGrid(
                             morningStatus = weekMap[TimeSlot.MORNING]
                                 ?.find { it.username == vm.loggedInUser }?.status
 
-                            afternoonStatus = weekMap[TimeSlot.AFTERNOON]
+                            nightStatus = weekMap[TimeSlot.NIGHT]
                                 ?.find { it.username == vm.loggedInUser }?.status
                         }
                     }
@@ -93,7 +93,7 @@ fun CalendarGrid(
                         day = displayDay,
                         isCurrentMonth = isCurrentMonth,
                         morningStatus = morningStatus,
-                        afternoonStatus = afternoonStatus,
+                        nightStatus = nightStatus,
                         modifier = Modifier.weight(1f).fillMaxHeight()
                     )
                 }
@@ -107,7 +107,7 @@ private fun CalendarCell(
     day: Int,
     isCurrentMonth: Boolean,
     morningStatus: ShiftStatus?,
-    afternoonStatus: ShiftStatus?,
+    nightStatus: ShiftStatus?,
     modifier: Modifier
 ) {
     Box(
@@ -141,9 +141,9 @@ private fun CalendarCell(
             }
 
             // Right (End) = Night
-            if (afternoonStatus != null) {
+            if (nightStatus != null) {
                 StatusDot(
-                    status = afternoonStatus,
+                    status = nightStatus,
                     modifier = Modifier.align(Alignment.CenterEnd)   // Pin to Right
                 )
             }

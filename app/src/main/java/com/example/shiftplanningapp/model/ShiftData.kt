@@ -4,7 +4,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 
 enum class ShiftStatus { PENDING, APPROVED }
-enum class TimeSlot { MORNING, AFTERNOON }
+enum class TimeSlot { MORNING, NIGHT }
 
 data class ShiftEntry(val username: String, var status: ShiftStatus)
 

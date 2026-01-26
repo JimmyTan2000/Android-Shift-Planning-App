@@ -147,7 +147,7 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
                     dayName = currentDay.dayName,
                     shiftTitle = "Night Shift",
                     timeRange = "14 - 20",
-                    slot = TimeSlot.AFTERNOON,
+                    slot = TimeSlot.NIGHT,
                     dayIndex = selectedDayIndex,
                     vm = vm
                 )

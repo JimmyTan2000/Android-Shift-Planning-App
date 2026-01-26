@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.model.Role
 
 @Composable
 fun BottomIconRow(vm: MainViewModel,navController: NavHostController) {
@@ -34,16 +35,23 @@ fun BottomIconRow(vm: MainViewModel,navController: NavHostController) {
             Icon(Icons.Default.CalendarToday, contentDescription = "Calendar")
         }
 
-        // Bottom Center - Shift Overview
+        // Bottom Center - Shift Overview (User), Admin Dashboard (Admin) Button
         IconButton(
-            onClick = { navController.navigate(NavRoutes.ShiftOverview) },
+            onClick = {
+                if (vm.userRole == Role.ADMIN) {
+                    navController.navigate(NavRoutes.AdminDashboard)
+                } else {
+                    navController.navigate(NavRoutes.ShiftOverview)
+                }
+            },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 32.dp)
                 .background(Color.LightGray, RoundedCornerShape(8.dp))
                 .size(60.dp)
         ) {
-            Icon(Icons.Default.AssignmentTurnedIn, contentDescription = "Shift Overview")
+            // Change Icon based on role? (Optional, but "AssignmentTurnedIn" works for both)
+            Icon(Icons.Default.AssignmentTurnedIn, contentDescription = "Overview")
         }
 
         // Bottom Right - Profile Button
