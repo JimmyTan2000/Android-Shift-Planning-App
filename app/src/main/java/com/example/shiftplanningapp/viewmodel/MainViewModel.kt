@@ -47,6 +47,12 @@ class MainViewModel : ViewModel() {
     fun getShifts(dayIndex: Int, slot: TimeSlot): List<ShiftEntry> =
         calendarDays[dayIndex].shifts[currentWeekOffset]?.get(slot) ?: emptyList()
 
+    // Helper for Admin Calendar View
+    fun getApprovedUsers(dayIndex: Int, slot: TimeSlot): List<String> {
+        return getShifts(dayIndex, slot)
+            .filter { it.status == ShiftStatus.APPROVED }
+            .map { it.username }
+    }
 
     // 5. Apply Shift Logic
     fun applyShift(dayIndex: Int, slot: TimeSlot) {
