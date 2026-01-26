@@ -22,8 +22,8 @@ import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.MonthSelector
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
-import com.example.shiftplanningapp.viewmodel.ShiftStatus
-import com.example.shiftplanningapp.viewmodel.TimeSlot
+import com.example.shiftplanningapp.model.ShiftStatus
+import com.example.shiftplanningapp.model.TimeSlot
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.YearMonth

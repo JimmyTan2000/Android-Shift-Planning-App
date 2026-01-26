@@ -66,8 +66,21 @@ fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
     //====================================== Buttons ========================================/
             // Login button
             Button(
-                onClick = { //TODO: implement LoginSuccess()
-                    navController.navigate(NavRoutes.Home)
+                onClick = {
+                    // Try to log in with the text from the fields
+                    // Note: We use the 'email' variable as the username for now (e.g., enter "Jimmy")
+                    val success = mainVM.login(email, password)
+
+                    if (success) {
+                        // clear errors and navigate
+                        errorMsg = null
+                        navController.navigate(NavRoutes.Home) {
+                            // Clears Login from the back stack so 'Back' doesn't return to Login
+                            popUpTo(NavRoutes.Login) { inclusive = true }
+                        }
+                    } else {
+                        errorMsg = "Invalid Username or Password"
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(

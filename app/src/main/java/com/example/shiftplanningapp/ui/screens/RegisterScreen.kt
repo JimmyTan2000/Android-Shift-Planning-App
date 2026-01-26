@@ -17,7 +17,7 @@ import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
-import com.example.shiftplanningapp.viewmodel.Role
+import com.example.shiftplanningapp.model.Role
 
 
 @Composable
