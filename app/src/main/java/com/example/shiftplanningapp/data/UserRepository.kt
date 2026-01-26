@@ -15,7 +15,7 @@ object UserRepository {
         return users.find { it.username.equals(username, ignoreCase = true) }
     }
 
-    // [NEW] Function to find user and update password
+    // Function to find user and update password
     fun updatePassword(username: String, newPass: String): Boolean {
         // Find the index of the user (e.g., "Jimmy")
         val index = users.indexOfFirst { it.username.equals(username, ignoreCase = true) }
@@ -27,5 +27,15 @@ object UserRepository {
             return true // Success
         }
         return false // User not found
+    }
+
+    // Attempts to add a user. Returns false if username exists.
+    fun addUser(user: User): Boolean {
+        // Check for duplicates (ignoring case, so "Jimmy" and "jimmy" are the same)
+        if (users.any { it.username.equals(user.username, ignoreCase = true) }) {
+            return false
+        }
+        users.add(user)
+        return true
     }
 }

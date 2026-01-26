@@ -93,4 +93,10 @@ class MainViewModel : ViewModel() {
     fun resetPassword(username: String, newPass: String): Boolean {
         return UserRepository.updatePassword(username, newPass)
     }
+
+    // Register function called by the UI
+    fun register(username: String, pass: String, role: Role): Boolean {
+        val newUser = User(username, role, pass)
+        return UserRepository.addUser(newUser)
+    }
 }

@@ -1,5 +1,6 @@
 package com.example.shiftplanningapp.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -43,10 +44,6 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
 
 
         Column(modifier = Modifier.padding(32.dp)) {
-            //4 TextFields
-//            AppTextField(value = email, onValueChange = { email = it }, label = "Email")
-//            Spacer(Modifier.height(8.dp))
-
             AppTextField(value = username, onValueChange = { username = it }, label = "Username")
             Spacer(Modifier.height(8.dp))
 
@@ -69,8 +66,27 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
 
             // Confirm button
             Button(
-                onClick = { /* TODO: Backend registration logic */
-                navController.navigate(NavRoutes.Login)
+                onClick = {
+                    // 1. Check if passwords match
+                    if (password != confirmPassword) {
+                        Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
+                    }
+                    // 2. Check if fields are empty
+                    else if (username.isBlank() || password.isBlank()) {
+                        Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+                    }
+                    // 3. Attempt Registration
+                    else {
+                        val success = mainVM.register(username, password, selectedRole)
+
+                        if (success) {
+                            Toast.makeText(context, "Account created successfully", Toast.LENGTH_SHORT).show()
+                            navController.navigate(NavRoutes.Login)
+                        } else {
+                            // [REQUESTED FEATURE] Handle duplicate user
+                            Toast.makeText(context, "Username already exists in the database", Toast.LENGTH_SHORT).show()
+                        }
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                 modifier = Modifier.fillMaxWidth()
