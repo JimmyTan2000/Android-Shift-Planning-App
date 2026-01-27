@@ -11,6 +11,7 @@ import kotlinx.serialization.json.Json
 
 fun main() {
     embeddedServer(Netty, port = 8080, host = "0.0.0.0") {
+        log.info("Server started on http://localhost:8080")
         install(ContentNegotiation) {
             json(Json { prettyPrint = true })
         }
