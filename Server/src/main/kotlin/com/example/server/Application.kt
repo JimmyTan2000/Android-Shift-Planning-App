@@ -1,24 +1,44 @@
 package com.example.server
 
-import io.ktor.server.application.*
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
-import io.ktor.server.response.*
+import io.ktor.server.application.*
 import io.ktor.server.routing.*
-import io.ktor.server.plugins.contentnegotiation.*
-import io.ktor.serialization.kotlinx.json.*
-import kotlinx.serialization.json.Json
+import io.ktor.server.websocket.*
+import io.ktor.websocket.*
+import java.time.Duration
+import kotlinx.coroutines.channels.ClosedReceiveChannelException
 
 fun main() {
     embeddedServer(Netty, port = 8080, host = "0.0.0.0") {
-        log.info("Server started on http://localhost:8080")
-        install(ContentNegotiation) {
-            json(Json { prettyPrint = true })
+        install(WebSockets) {
+            pingPeriod = Duration.ofSeconds(15)
+            timeout = Duration.ofSeconds(30)
+            maxFrameSize = Long.MAX_VALUE
+            masking = false
         }
 
         routing {
-            get("/") {
-                call.respondText("Server running")
+            webSocket("/updates") {
+                WebSocketManager.addSession(this)
+                println("New client connected: ${this.hashCode()}")
+
+                try {
+                    for (frame in incoming) {
+                        if (frame is Frame.Text) {
+                            val text = frame.readText()
+                            println("Received from client: $text")
+                            WebSocketManager.broadcast("Server received: $text")
+                        }
+                    }
+                } catch (e: ClosedReceiveChannelException) {
+                    println("Client disconnected: ${this.hashCode()}")
+                } catch (e: Exception) {
+                    println("WebSocket error: $e")
+                } finally {
+                    WebSocketManager.removeSession(this)
+                    println("Session removed: ${this.hashCode()}")
+                }
             }
         }
     }.start(wait = true)

@@ -24,4 +24,7 @@ dependencies {
 
     //logs
     implementation("ch.qos.logback:logback-classic:1.4.14")
+
+    //websocket -> live update
+    implementation("io.ktor:ktor-server-websockets:2.3.7")
 }
