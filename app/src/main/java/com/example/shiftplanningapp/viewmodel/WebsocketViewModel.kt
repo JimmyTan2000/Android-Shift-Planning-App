@@ -32,11 +32,11 @@ class WebSocketViewModel : ViewModel() {
 
         webSocketJob = viewModelScope.launch(Dispatchers.IO) {
             try {
-
+                Log.d("WebSocketVM", "Connect() called")
 
                 Client.httpClient.webSocket(
                     method = io.ktor.http.HttpMethod.Get,
-                    host = "141.84.220.88", //this is the ip address of the server(my PC). replace with "10.0.2.2" if running on an emulator
+                    host ="10.0.2.2" , //real ip: "192.168.56.1", emulator: "10.0.2.2"
                     port = 8080,
                     path = "/updates"
                 ) {
@@ -69,7 +69,7 @@ class WebSocketViewModel : ViewModel() {
                     try {
                         Client.httpClient.webSocket(
                             method = io.ktor.http.HttpMethod.Get,
-                            host = "141.84.220.88",
+                            host = "192.168.56.1",
                             port = 8080,
                             path = "/updates"
                         ) {

@@ -16,6 +16,8 @@ import com.jakewharton.threetenabp.AndroidThreeTen
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import android.util.Log
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,11 +41,6 @@ class MainActivity : ComponentActivity() {
                     webSocketViewModel.connect()
                 }
 
-                // Observe incoming messages
-                val messages by webSocketViewModel.messages.collectAsState()
-                messages.forEach { msg ->
-                    Text(text = msg)
-                }
             }
         }
     }
