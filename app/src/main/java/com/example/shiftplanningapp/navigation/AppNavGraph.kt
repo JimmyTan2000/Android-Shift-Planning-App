@@ -17,5 +17,6 @@ fun AppNavGraph(navController: NavHostController, mainViewModel: MainViewModel) 
         composable(NavRoutes.Calendar) { CalendarScreen(mainViewModel, navController) }
         composable(NavRoutes.ShiftOverview) { ShiftOverviewScreen(mainViewModel, navController) }
         composable(NavRoutes.PasswordReset) { PasswordResetScreen(mainViewModel,navController) }
+        composable(NavRoutes.AdminDashboard) { AdminDashboardScreen(mainViewModel, navController) }
     }
 }

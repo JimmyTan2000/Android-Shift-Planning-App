@@ -9,4 +9,6 @@ object NavRoutes {
     const val ShiftOverview = "ShiftOverview"
 
     const val PasswordReset = "PasswordReset"
+
+    const val AdminDashboard = "AdminDashboard"
 }

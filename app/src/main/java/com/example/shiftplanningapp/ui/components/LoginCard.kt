@@ -14,7 +14,7 @@ import com.example.shiftplanningapp.viewmodel.MainViewModel
 @Composable
 fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
 
-    var email by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
@@ -36,10 +36,10 @@ fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
             //============================= Text Fields ================================/
             // Email field
             AppTextField(
-                value = email,
-                onValueChange = { email = it },
+                value = username,
+                onValueChange = { username = it },
                 label =
-                    "Email"
+                    "Username"
             )
 
             Spacer(
@@ -66,8 +66,20 @@ fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
     //====================================== Buttons ========================================/
             // Login button
             Button(
-                onClick = { //TODO: implement LoginSuccess()
-                    navController.navigate(NavRoutes.Home)
+                onClick = {
+                    // Try to log in with the text from the fields
+                    val success = mainVM.login(username, password)
+
+                    if (success) {
+                        // clear errors and navigate
+                        errorMsg = null
+                        navController.navigate(NavRoutes.Home) {
+                            // Clears Login from the back stack so 'Back' doesn't return to Login
+                            popUpTo(NavRoutes.Login) { inclusive = true }
+                        }
+                    } else {
+                        errorMsg = "Invalid Username or Password"
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(

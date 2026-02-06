@@ -1,5 +1,6 @@
 package com.example.shiftplanningapp.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -15,14 +16,11 @@ import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.ui.components.ViewSwitchButton
 import com.example.shiftplanningapp.viewmodel.MainViewModel
-import com.example.shiftplanningapp.viewmodel.Role
-
+import com.example.shiftplanningapp.model.Role
 
 @Composable
-fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
-    var email by remember { mutableStateOf("") }
+fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
@@ -35,18 +33,12 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-
         // TopBar with back arrow
-        TopBar(showBack = true, title = "Register",onBack = {navController.navigate(NavRoutes.Login)})
+        TopBar(showBack = true, title = "Register", onBack = { navController.navigate(NavRoutes.Login) })
+
         Spacer(Modifier.height(30.dp))
 
-
-
         Column(modifier = Modifier.padding(32.dp)) {
-            //4 TextFields
-            AppTextField(value = email, onValueChange = { email = it }, label = "Email")
-            Spacer(Modifier.height(8.dp))
-
             AppTextField(value = username, onValueChange = { username = it }, label = "Username")
             Spacer(Modifier.height(8.dp))
 
@@ -69,8 +61,27 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
 
             // Confirm button
             Button(
-                onClick = { /* TODO: Backend registration logic */
-                navController.navigate(NavRoutes.Login)
+                onClick = {
+                    // 1. Check if passwords match
+                    if (password != confirmPassword) {
+                        Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
+                    }
+                    // 2. Check if fields are empty
+                    else if (username.isBlank() || password.isBlank()) {
+                        Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+                    }
+                    // 3. Attempt Registration
+                    else {
+                        val success = mainVM.register(username, password, selectedRole)
+
+                        if (success) {
+                            Toast.makeText(context, "Account created successfully", Toast.LENGTH_SHORT).show()
+                            navController.navigate(NavRoutes.Login)
+                        } else {
+                            // Handle duplicate user
+                            Toast.makeText(context, "Username already exists in the database", Toast.LENGTH_SHORT).show()
+                        }
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                 modifier = Modifier.fillMaxWidth()
@@ -81,8 +92,6 @@ fun RegisterScreen(mainVM: MainViewModel,navController: NavHostController) {
     }
 }
 
-
-//TODO: create classes for User/Role etc.
 @Composable
 fun RoleDropdown(
     selectedRole: Role,
