@@ -3,6 +3,7 @@ package com.example.server
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.application.*
+import io.ktor.server.response.respondText
 import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import io.ktor.websocket.*
@@ -19,7 +20,18 @@ fun main() {
         }
 
         routing {
+
+            // 🔍 DEBUG / VERIFY NETWORK
+            get("/ping") {
+                println("Ping received from client")
+                call.respondText("pong")
+            }
+
+
             webSocket("/updates") {
+                println("WebSocket handshake started")
+
+                //only works if handshake succeeded
                 WebSocketManager.addSession(this)
                 println("New client connected: ${this.hashCode()}")
 

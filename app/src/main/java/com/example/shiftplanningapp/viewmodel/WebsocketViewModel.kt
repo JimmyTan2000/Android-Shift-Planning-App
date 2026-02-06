@@ -32,13 +32,17 @@ class WebSocketViewModel : ViewModel() {
 
         webSocketJob = viewModelScope.launch(Dispatchers.IO) {
             try {
+
+
                 Client.httpClient.webSocket(
                     method = io.ktor.http.HttpMethod.Get,
-                    host = "10.0.2.2",
+                    host = "141.84.220.88", //this is the ip address of the server(my PC). replace with "10.0.2.2" if running on an emulator
                     port = 8080,
                     path = "/updates"
                 ) {
                     Log.d("WebSocketVM", "Connected to server")
+
+                    send("HELLO_FROM_ANDROID")
 
                     // Listen for incoming messages
                     for (frame in incoming) {
@@ -65,7 +69,7 @@ class WebSocketViewModel : ViewModel() {
                     try {
                         Client.httpClient.webSocket(
                             method = io.ktor.http.HttpMethod.Get,
-                            host = "10.0.2.2",
+                            host = "141.84.220.88",
                             port = 8080,
                             path = "/updates"
                         ) {
