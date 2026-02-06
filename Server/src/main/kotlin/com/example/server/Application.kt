@@ -1,5 +1,8 @@
 package com.example.server
 
+import com.example.server.database.DatabaseFactory
+import com.example.server.database.UserDao
+import com.example.server.model.User
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.application.*
@@ -11,6 +14,15 @@ import java.time.Duration
 import kotlinx.coroutines.channels.ClosedReceiveChannelException
 
 fun main() {
+
+
+    DatabaseFactory.init()
+
+    // Test DAO
+    val dao = UserDao()
+    dao.insertUser(User(name = "Test User", password = "123456", email = "test@example.com"))
+    println(dao.getUserByEmail("test@example.com"))
+
     embeddedServer(Netty, port = 8080, host = "0.0.0.0") {
         install(WebSockets) {
             pingPeriod = Duration.ofSeconds(15)
@@ -21,7 +33,7 @@ fun main() {
 
         routing {
 
-            // 🔍 DEBUG / VERIFY NETWORK
+            // only debug on network connection
             get("/ping") {
                 println("Ping received from client")
                 call.respondText("pong")
@@ -55,3 +67,4 @@ fun main() {
         }
     }.start(wait = true)
 }
+
