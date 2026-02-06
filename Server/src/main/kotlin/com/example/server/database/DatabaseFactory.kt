@@ -8,10 +8,10 @@ object DatabaseFactory {
     fun init() {
         // Connect to PostgreSQL
         Database.connect(
-            url = "jdbc:postgresql://localhost:5432/shiftplanning",
+            url = "jdbc:postgresql://localhost:5432/shiftplanning-db",
             driver = "org.postgresql.Driver",
-            user = "postgres",
-            password = "yourpassword"
+            user = "app_user",
+            password = "app_password"
         )
 
         // Create tables
