@@ -16,12 +16,16 @@ import kotlinx.coroutines.channels.ClosedReceiveChannelException
 fun main() {
 
 
-    DatabaseFactory.init()
-
-    // Test DAO
-    val dao = UserDao()
-    dao.insertUser(User(name = "Test User", password = "123456", email = "test@example.com"))
-    println(dao.getUserByEmail("test@example.com"))
+    try {
+        DatabaseFactory.init()
+        val dao = UserDao()
+        dao.insertUser(User(name = "Test User", password = "123456", email = "test@example.com"))
+        println(dao.getUserByEmail("test@example.com"))
+        println("✅ DB operations succeeded")
+    } catch (e: Exception) {
+        println("db connection failed: ${e.message}")
+        e.printStackTrace()
+    }
 
     embeddedServer(Netty, port = 8080, host = "0.0.0.0") {
         install(WebSockets) {
