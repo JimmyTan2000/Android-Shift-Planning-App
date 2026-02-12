@@ -5,6 +5,7 @@ import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.channels.ClosedReceiveChannelException
+import com.example.server.websocket.MessageHandler
 
 fun Application.configureWebSocketRouting() {
 
@@ -22,8 +23,8 @@ fun Application.configureWebSocketRouting() {
                         val text = frame.readText()
                         println("Received from client: $text")
 
-                        // For now: broadcast
-                        WebSocketManager.broadcast("Server received: $text")
+
+                        MessageHandler.handleIncomingMessage(this, this, text)
                     }
                 }
             } catch (e: ClosedReceiveChannelException) {
