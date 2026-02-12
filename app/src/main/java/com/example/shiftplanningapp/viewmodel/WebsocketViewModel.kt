@@ -3,18 +3,20 @@ package com.example.shiftplanningapp.viewmodel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.shiftplanningapp.model.SocketMessage
 import com.example.shiftplanningapp.network.CURRENT_HOST
 import com.example.shiftplanningapp.network.Client
 import io.ktor.client.plugins.websocket.*
 import io.ktor.client.request.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancelAndJoin
+
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-
+import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 
 
@@ -70,15 +72,21 @@ class WebSocketViewModel : ViewModel() {
     }
 
     // Send a message to the server
-    fun sendMessage(message: String) {
+    fun sendMessage(socketMessage: SocketMessage) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                session?.send(message) ?: Log.e("WebSocketVM", "No active session")
+                val jsonString = Json.encodeToString(socketMessage)
+                session?.send(jsonString)?.also {
+                    Log.d("WebSocketVM", "Sent message: $jsonString")
+                } ?: Log.e("WebSocketVM", "No active session")
             } catch (e: Exception) {
                 Log.e("WebSocketVM", "Failed to send: $e")
             }
         }
     }
+
+
+
 
     // Disconnect cleanly
     fun disconnect() {

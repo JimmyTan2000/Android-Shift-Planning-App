@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm")
     application
+    kotlin("plugin.serialization") version "1.9.0"
 }
 
 group = "com.example"
@@ -38,4 +39,7 @@ dependencies {
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+
+    // Kotlinx Serialization
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
 }

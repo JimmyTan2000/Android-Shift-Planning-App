@@ -1,16 +1,21 @@
 package com.example.shiftplanningapp.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 enum class MessageType {
     REGISTER_USER,
 }
 
+@Serializable
 data class RegisterContent(
     val username: String,
     val password: String
 )
 
 //using generics -> might be multiple Xcontent
-data class SocketMessage <T> (
+@Serializable
+data class SocketMessage (
     val type: MessageType,
-    val content:T
+    val content: String //right now only string
 )

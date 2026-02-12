@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
  * Handles authentication-related logic: register, login, reset password,
  * and WebSocket communication for auth messages.
  */
-class AuthViewModel(webSocketViewModel: WebSocketViewModel) : ViewModel() {
+class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewModel() {
 
     // ========================== AUTH STATES ==========================
     var currentUser by mutableStateOf<User?>(null)
@@ -49,49 +49,6 @@ class AuthViewModel(webSocketViewModel: WebSocketViewModel) : ViewModel() {
     private val _messages = MutableStateFlow<List<String>>(emptyList())
     val messages = _messages.asStateFlow()
 
-    fun connectWebSocket() {
-        if (session != null) return // already connected
-
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                Log.d("AuthVM", "Connecting WebSocket...")
-
-                Client.httpClient.webSocket(
-                    method = io.ktor.http.HttpMethod.Get,
-                    host = CURRENT_HOST,
-                    port = 8080,
-                    path = "/updates"
-                ) {
-                    session = this
-                    Log.d("AuthVM", "Connected to server")
-                    send("HELLO_FROM_ANDROID")
-
-                    // Listen for incoming messages
-                    for (frame in incoming) {
-                        if (frame is Frame.Text) {
-                            val text = frame.readText()
-                            Log.d("AuthVM", "Received: $text")
-                            _messages.value = _messages.value + text
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e("AuthVM", "WebSocket error: $e")
-            } finally {
-                session = null
-            }
-        }
-    }
-
-    fun sendWebSocketMessage(message: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                session?.send(message) ?: Log.e("AuthVM", "No active session")
-            } catch (e: Exception) {
-                Log.e("AuthVM", "Failed to send: $e")
-            }
-        }
-    }
 
     fun disconnectWebSocket() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -130,7 +87,7 @@ class AuthViewModel(webSocketViewModel: WebSocketViewModel) : ViewModel() {
             type = MessageType.REGISTER_USER,
             content = "username=$username;password=$pass"
         )
-        sendWebSocketMessage(socketMessage.toString()) // simple serialization for now
+        webSocketViewModel.sendMessage(socketMessage) // simple serialization for now
 
         return success
     }
