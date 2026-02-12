@@ -35,6 +35,14 @@ class AuthViewModel(webSocketViewModel: WebSocketViewModel) : ViewModel() {
     val userRole: Role
         get() = currentUser?.role ?: Role.USER
 
+    // Temporary states for user input in forms
+    var username by mutableStateOf("")
+    var password by mutableStateOf("")
+    var confirmPassword by mutableStateOf("")
+    var selectedRole by mutableStateOf(Role.USER)
+    var dropdownExpanded by mutableStateOf(false)
+
+
     // ========================== WEBSOCKET ==========================
     private var session: DefaultClientWebSocketSession? = null
 

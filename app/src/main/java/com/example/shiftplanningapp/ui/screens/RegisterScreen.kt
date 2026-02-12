@@ -24,12 +24,12 @@ import com.example.shiftplanningapp.viewmodel.ViewModelManager
 //ideally: VM stores current username,password etc. Server holds the remote one
 @Composable
 fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController) {
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
-    var expanded by remember { mutableStateOf(false) }
-    var selectedRole by remember { mutableStateOf(Role.USER) }
+    val authVM = vmManager.authVM
     val context = LocalContext.current
+
+    //pure UI state only needed in this one screen
+    var expanded by remember { mutableStateOf(false) }
+
 
     Column(
         Modifier.fillMaxSize().background(Color.White),
@@ -42,22 +42,22 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
         Spacer(Modifier.height(30.dp))
 
         Column(modifier = Modifier.padding(32.dp)) {
-            AppTextField(value = username, onValueChange = { username = it }, label = "Username")
+            AppTextField(value = authVM.username, onValueChange = { authVM.username = it }, label = "Username")
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = password, onValueChange = { password = it }, label = "Password", isPassword = true)
+            AppTextField(value = authVM.password, onValueChange = { authVM.password = it }, label = "Password", isPassword = true)
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = confirmPassword, onValueChange = { confirmPassword = it }, label = "Confirm Password", isPassword = true)
+            AppTextField(value = authVM.confirmPassword, onValueChange = { authVM.confirmPassword = it }, label = "Confirm Password", isPassword = true)
             Spacer(Modifier.height(16.dp))
 
             // Role dropdown
             RoleDropdown(
-                selectedRole = selectedRole,
+                selectedRole = authVM.selectedRole,
                 expanded = expanded,
                 onClick = { expanded = true },
                 onDismiss = { expanded = false },
-                onSelect = { selectedRole = it; expanded = false }
+                onSelect = { authVM.selectedRole = it; expanded = false }
             )
 
             Spacer(Modifier.height(30.dp))
@@ -66,16 +66,16 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
             Button(
                 onClick = {
                     // 1. Check if passwords match
-                    if (password != confirmPassword) {
+                    if (authVM.password != authVM.confirmPassword) {
                         Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
                     }
                     // 2. Check if fields are empty
-                    else if (username.isBlank() || password.isBlank()) {
+                    else if (authVM.username.isBlank() || authVM.password.isBlank()) {
                         Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
                     }
                     // 3. Attempt Registration
                     else {
-                        val success = vmManager.authVM.register(username, password, selectedRole)
+                        val success = vmManager.authVM.register(authVM.username, authVM.password, authVM.selectedRole)
 
                         if (success) {
                             Toast.makeText(context, "Account created successfully", Toast.LENGTH_SHORT).show()
