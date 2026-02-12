@@ -3,6 +3,7 @@ package com.example.server
 import com.example.server.database.DatabaseFactory
 import com.example.server.database.UserDao
 import com.example.server.model.User
+import com.example.server.websocket.configureWebSocketRouting
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.application.*
@@ -15,7 +16,7 @@ import kotlinx.coroutines.channels.ClosedReceiveChannelException
 
 fun main() {
 
-
+//db initialization
     try {
         DatabaseFactory.init()
         val dao = UserDao()
@@ -35,40 +36,7 @@ fun main() {
             masking = false
         }
 
-        routing {
-
-            // only debug on network connection
-            get("/ping") {
-                println("Ping received from client")
-                call.respondText("pong")
-            }
-
-
-            webSocket("/updates") {
-                println("WebSocket handshake started")
-
-                //only works if handshake succeeded
-                WebSocketManager.addSession(this)
-                println("New client connected: ${this.hashCode()}")
-
-                try {
-                    for (frame in incoming) {
-                        if (frame is Frame.Text) {
-                            val text = frame.readText()
-                            println("Received from client: $text")
-                            WebSocketManager.broadcast("Server received: $text")
-                        }
-                    }
-                } catch (e: ClosedReceiveChannelException) {
-                    println("Client disconnected: ${this.hashCode()}")
-                } catch (e: Exception) {
-                    println("WebSocket error: $e")
-                } finally {
-                    WebSocketManager.removeSession(this)
-                    println("Session removed: ${this.hashCode()}")
-                }
-            }
-        }
+        configureWebSocketRouting()
     }.start(wait = true)
 }
 
