@@ -15,15 +15,15 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.model.PendingRequest
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 import kotlinx.coroutines.delay
 
 @Composable
-fun AdminDashboardScreen(vm: MainViewModel, navController: NavHostController) {
+fun AdminDashboardScreen(vmManager: ViewModelManager, navController: NavHostController) {
     // Read the list directly.
     // Since it's a StateList, Compose observes it automatically.
-    val requests = vm.pendingRequests
+    val requests = vmManager.shiftVM.pendingRequests
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
         TopBar(showBack = false, title = "Pending Approvals")
@@ -44,14 +44,14 @@ fun AdminDashboardScreen(vm: MainViewModel, navController: NavHostController) {
                 ) { req ->
                     RequestCard(
                         req = req,
-                        onApprove = { vm.approveShift(req) },
-                        onReject = { vm.rejectShift(req) }
+                        onApprove = { vmManager.shiftVM.approveShift(req) },
+                        onReject = { vmManager.shiftVM.rejectShift(req) }
                     )
                 }
             }
         }
 
-        BottomIconRow(vm, navController)
+        BottomIconRow(vmManager, navController)
     }
 }
 

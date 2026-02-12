@@ -9,11 +9,11 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.*
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 import org.threeten.bp.YearMonth
 
 @Composable
-fun ShiftOverviewScreen(vm: MainViewModel, navController: NavHostController) {
+fun ShiftOverviewScreen(vmManager: ViewModelManager, navController: NavHostController) {
     var currentMonth by remember { mutableStateOf(YearMonth.now()) }
 
     Column(Modifier.fillMaxSize()) {
@@ -28,12 +28,12 @@ fun ShiftOverviewScreen(vm: MainViewModel, navController: NavHostController) {
 
         CalendarGrid(
             month = currentMonth,
-            vm = vm, // [NEW] Pass the ViewModel here
+            vmManager = vmManager, // [NEW] Pass the ViewModel here
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 8.dp)
         )
 
-        BottomIconRow(vm, navController)
+        BottomIconRow(vmManager, navController)
     }
 }

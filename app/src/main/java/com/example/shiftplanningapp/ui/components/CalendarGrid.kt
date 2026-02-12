@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shiftplanningapp.model.ShiftStatus
 import com.example.shiftplanningapp.model.TimeSlot
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.YearMonth
@@ -25,7 +25,7 @@ import org.threeten.bp.temporal.ChronoUnit
 @Composable
 fun CalendarGrid(
     month: YearMonth,
-    vm: MainViewModel,
+    vmManager: ViewModelManager,
     modifier: Modifier = Modifier
 ) {
     val daysOfWeek = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
@@ -77,15 +77,15 @@ fun CalendarGrid(
                     var nightStatus: ShiftStatus? = null
 
                     if (dayIdx in 0..4) {
-                        val dayData = vm.calendarDays.getOrNull(dayIdx)
+                        val dayData = vmManager.shiftVM.calendarDays.getOrNull(dayIdx)
                         val weekMap = dayData?.shifts?.get(weekOffset)
 
                         if (weekMap != null) {
                             morningStatus = weekMap[TimeSlot.MORNING]
-                                ?.find { it.username == vm.loggedInUser }?.status
+                                ?.find { it.username == vmManager.authVM.loggedInUser }?.status
 
                             nightStatus = weekMap[TimeSlot.NIGHT]
-                                ?.find { it.username == vm.loggedInUser }?.status
+                                ?.find { it.username == vmManager.authVM.loggedInUser }?.status
                         }
                     }
 

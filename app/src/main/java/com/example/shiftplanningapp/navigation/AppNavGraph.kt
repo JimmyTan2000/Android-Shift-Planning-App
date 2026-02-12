@@ -5,18 +5,18 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.shiftplanningapp.ui.screens.*
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun AppNavGraph(navController: NavHostController, mainViewModel: MainViewModel) {
+fun AppNavGraph(navController: NavHostController, vmManager: ViewModelManager) {
     NavHost(navController = navController, startDestination = NavRoutes.Login) {
-        composable(NavRoutes.Home) { HomeScreen(mainViewModel, navController) }
-        composable(NavRoutes.Login) { LoginScreen(mainViewModel, navController) }
-        composable(NavRoutes.Register) { RegisterScreen(mainViewModel, navController) }
-        composable(NavRoutes.Profile) { ProfileScreen(mainViewModel, navController) }
-        composable(NavRoutes.Calendar) { CalendarScreen(mainViewModel, navController) }
-        composable(NavRoutes.ShiftOverview) { ShiftOverviewScreen(mainViewModel, navController) }
-        composable(NavRoutes.PasswordReset) { PasswordResetScreen(mainViewModel,navController) }
-        composable(NavRoutes.AdminDashboard) { AdminDashboardScreen(mainViewModel, navController) }
+        composable(NavRoutes.Home) { HomeScreen(vmManager, navController) }
+        composable(NavRoutes.Login) { LoginScreen(vmManager, navController) }
+        composable(NavRoutes.Register) { RegisterScreen(vmManager, navController) }
+        composable(NavRoutes.Profile) { ProfileScreen(vmManager, navController) }
+        composable(NavRoutes.Calendar) { CalendarScreen(vmManager, navController) }
+        composable(NavRoutes.ShiftOverview) { ShiftOverviewScreen(vmManager, navController) }
+        composable(NavRoutes.PasswordReset) { PasswordResetScreen(vmManager,navController) }
+        composable(NavRoutes.AdminDashboard) { AdminDashboardScreen(vmManager, navController) }
     }
 }

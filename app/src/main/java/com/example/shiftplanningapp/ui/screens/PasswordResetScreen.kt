@@ -14,10 +14,10 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
+fun PasswordResetScreen(vmManager: ViewModelManager, navController: NavHostController) {
 
     var username by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
@@ -70,7 +70,7 @@ fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
                         // CHANGED: Call the real function in ViewModel
                         // Note: passing 'email' variable because that's the text field name,
                         // but we should type the username "Jimmy" there.
-                        val success = vm.resetPassword(username, pass)
+                        val success = vmManager.authVM.resetPassword(username, pass)
 
                         if (success) {
                             Toast.makeText(context, "Password updated successfully!", Toast.LENGTH_SHORT).show()

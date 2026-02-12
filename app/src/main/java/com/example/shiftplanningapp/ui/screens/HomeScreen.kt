@@ -15,10 +15,10 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun HomeScreen(vm: MainViewModel, navController: NavHostController) {
+fun HomeScreen(vmManager: ViewModelManager, navController: NavHostController) {
 
     Column(Modifier.fillMaxWidth().background(Color.White)) {
         // Top Bar
@@ -47,9 +47,9 @@ fun HomeScreen(vm: MainViewModel, navController: NavHostController) {
 
             Spacer(Modifier.height(30.dp))
 
-            Text("Welcome, ${vm.loggedInUser}", fontSize = 28.sp)
+            Text("Welcome, ${vmManager.authVM.loggedInUser}", fontSize = 28.sp)
         }
 
-        BottomIconRow(vm, navController)
+        BottomIconRow(vmManager, navController)
     }
 }

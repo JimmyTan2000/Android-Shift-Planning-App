@@ -9,10 +9,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
+fun LoginCard(vmManager: ViewModelManager,navController: NavHostController) {
 
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -68,7 +68,7 @@ fun LoginCard(mainVM: MainViewModel,navController: NavHostController) {
             Button(
                 onClick = {
                     // Try to log in with the text from the fields
-                    val success = mainVM.login(username, password)
+                    val success = vmManager.authVM.login(username, password)
 
                     if (success) {
                         // clear errors and navigate

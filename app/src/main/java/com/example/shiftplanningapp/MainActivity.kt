@@ -10,13 +10,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.shiftplanningapp.navigation.AppNavGraph
-import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.viewmodel.WebSocketViewModel
 import com.jakewharton.threetenabp.AndroidThreeTen
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import android.util.Log
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,16 +29,15 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme{
                 // Create ViewModel and NavController
-                val mainViewModel: MainViewModel = viewModel()
-                val webSocketViewModel: WebSocketViewModel = viewModel()
+                val vmManager = ViewModelManager.createAll()
                 val navController = rememberNavController()
 
                 // Set up navigation graph
-                AppNavGraph(navController, mainViewModel)
+                AppNavGraph(navController, vmManager)
 
                 //connect to ktor server on app start
                 LaunchedEffect(Unit) {
-                    webSocketViewModel.connect()
+                    vmManager.webSocketVM.connect()
                 }
 
             }

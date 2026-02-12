@@ -21,10 +21,10 @@ import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.BottomIconRow
 import com.example.shiftplanningapp.ui.components.MonthSelector
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.model.ShiftStatus
 import com.example.shiftplanningapp.model.TimeSlot
 import com.example.shiftplanningapp.model.Role
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.YearMonth
@@ -33,7 +33,7 @@ import org.threeten.bp.temporal.ChronoUnit
 import java.util.Locale
 
 @Composable
-fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
+fun CalendarScreen(vmManager: ViewModelManager, navController: NavHostController) {
 
     // Fixed: Switched to LocalDate so we don't get negative days anymore
     // Anchoring to Monday since we only show the 5-day view
@@ -46,7 +46,7 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
     // Syncing the date back to VM's int offset so the data loading logic still works
     LaunchedEffect(currentMonday) {
         val weeksBetween = ChronoUnit.WEEKS.between(initialMonday, currentMonday).toInt()
-        vm.currentWeekOffset = weeksBetween
+        vmManager.shiftVM.currentWeekOffset = weeksBetween
     }
 
     Column(
@@ -122,7 +122,7 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
                 .weight(1f)
                 .padding(16.dp)
         ) {
-            val currentDay = vm.calendarDays.getOrNull(selectedDayIndex)
+            val currentDay = vmManager.shiftVM.calendarDays.getOrNull(selectedDayIndex)
 
             // display correct date number on the card
             val selectedDate = currentMonday.plusDays(selectedDayIndex.toLong())
@@ -137,7 +137,7 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
                     timeRange = "8 - 14",
                     slot = TimeSlot.MORNING,
                     dayIndex = selectedDayIndex,
-                    vm = vm
+                    vmManager = vmManager
                 )
 
                 Spacer(Modifier.height(32.dp))
@@ -150,12 +150,12 @@ fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
                     timeRange = "14 - 20",
                     slot = TimeSlot.NIGHT,
                     dayIndex = selectedDayIndex,
-                    vm = vm
+                    vmManager = vmManager
                 )
             }
         }
 
-        BottomIconRow(vm, navController)
+        BottomIconRow(vmManager, navController)
     }
 }
 
@@ -167,9 +167,9 @@ fun ShiftCard(
     timeRange: String,
     slot: TimeSlot,
     dayIndex: Int,
-    vm: MainViewModel
+    vmManager: ViewModelManager
 ) {
-    val role = vm.userRole
+    val role = vmManager.authVM.userRole
 
     val cardBgColor = Color.White
     val cardBorderColor = Color.Black
@@ -210,7 +210,7 @@ fun ShiftCard(
 
                     Text("Assigned Staff:", fontSize = 12.sp, color = Color.Gray)
 
-                    val approvedUsers = vm.getApprovedUsers(dayIndex, slot)
+                    val approvedUsers = vmManager.shiftVM.getApprovedUsers(dayIndex, slot)
 
                     if (approvedUsers.isNotEmpty()) {
                         approvedUsers.forEach { name ->
@@ -232,8 +232,8 @@ fun ShiftCard(
                 }
             } else {
                 // ================= USER VIEW =================
-                val shifts = vm.getShifts(dayIndex, slot)
-                val myShift = shifts.find { it.username == vm.loggedInUser }
+                val shifts = vmManager.shiftVM.getShifts(dayIndex, slot)
+                val myShift = shifts.find { it.username == vmManager.authVM.loggedInUser }
                 val isApproved = myShift?.status == ShiftStatus.APPROVED
                 val isPending = myShift?.status == ShiftStatus.PENDING
 
@@ -275,7 +275,10 @@ fun ShiftCard(
                         Text("Pending...", color = Color.Gray, fontStyle = FontStyle.Italic)
                     } else {
                         OutlinedButton(
-                            onClick = { vm.applyShift(dayIndex, slot) },
+                            onClick = { vmManager.shiftVM.applyShift(
+                                dayIndex, slot,
+                                username = TODO()
+                            ) },
                             shape = RoundedCornerShape(4.dp),
                             border = BorderStroke(1.dp, Color.Black),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),

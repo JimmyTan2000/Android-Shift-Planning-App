@@ -16,14 +16,14 @@ import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.model.Role
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 
 //TODO:after server-db connection is stable, rework self-maintained states with vm, and rework button check logic with server
 //ideally: VM stores current username,password etc. Server holds the remote one
 @Composable
-fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
+fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
@@ -75,7 +75,7 @@ fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
                     }
                     // 3. Attempt Registration
                     else {
-                        val success = mainVM.register(username, password, selectedRole)
+                        val success = vmManager.authVM.register(username, password, selectedRole)
 
                         if (success) {
                             Toast.makeText(context, "Account created successfully", Toast.LENGTH_SHORT).show()
