@@ -15,7 +15,9 @@ import androidx.compose.runtime.mutableStateListOf
 import com.example.shiftplanningapp.data.ShiftRepository
 import androidx.compose.runtime.mutableStateMapOf
 
-class MainViewModel : ViewModel() {
+class MainViewModel(
+    private val webSocketVM: WebSocketViewModel
+) : ViewModel() {
 
     // 1. Initialize Current User
     var currentUser by mutableStateOf<User?>(null)

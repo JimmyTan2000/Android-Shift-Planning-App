@@ -19,6 +19,9 @@ import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.model.Role
 
+
+//TODO:after server-db connection is stable, rework self-maintained states with vm, and rework button check logic with server
+//ideally: VM stores current username,password etc. Server holds the remote one
 @Composable
 fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
     var username by remember { mutableStateOf("") }
