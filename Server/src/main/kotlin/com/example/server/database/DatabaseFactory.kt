@@ -8,7 +8,7 @@ object DatabaseFactory {
     fun init() {
         // Connect to PostgreSQL
         Database.connect(
-            url = "jdbc:postgresql://10.181.103.165:5432/shiftplanning-db",
+            url = "jdbc:postgresql://10.181.107.149:5432/shiftplanning-db",
             driver = "org.postgresql.Driver",
             user = "app_user",
             password = "app_password"

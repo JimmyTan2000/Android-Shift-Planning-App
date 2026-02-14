@@ -19,10 +19,8 @@ fun main() {
 //db initialization
     try {
         DatabaseFactory.init()
-        val dao = UserDao()
-        dao.insertUser(User(name = "Test User", password = "123456", email = "test@example.com"))
-        println(dao.getUserByEmail("test@example.com"))
-        println("✅ DB operations succeeded")
+
+        println("DB operations succeeded")
     } catch (e: Exception) {
         println("db connection failed: ${e.message}")
         e.printStackTrace()

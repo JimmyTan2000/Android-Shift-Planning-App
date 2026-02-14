@@ -6,28 +6,14 @@ import org.jetbrains.exposed.sql.transactions.transaction
 
 class UserDao {
 
+
     fun insertUser(user: User): Int {
         return transaction {
             Users.insert {
                 it[name] = user.name
                 it[password] = user.password
-                it[email] = user.email
+                it[role] = user.role
             } get Users.id
-        }
-    }
-
-    fun getUserByEmail(email: String): User? {
-        return transaction {
-            Users.select { Users.email eq email }
-                .map { row ->
-                    User(
-                        id = row[Users.id],
-                        name = row[Users.name],
-                        password = row[Users.password],
-                        email = row[Users.email]
-                    )
-                }
-                .singleOrNull()
         }
     }
 
@@ -38,9 +24,10 @@ class UserDao {
                     id = row[Users.id],
                     name = row[Users.name],
                     password = row[Users.password],
-                    email = row[Users.email]
+                    role = row[Users.role]
                 )
             }
         }
     }
+
 }

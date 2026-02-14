@@ -79,13 +79,14 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     }
 
     fun register(username: String, pass: String, role: Role): Boolean {
+        //local check
         val newUser = User(username, role, pass)
         val success = UserRepository.addUser(newUser)
 
         // Send WS message to server even if DB not connected yet
         val socketMessage = SocketMessage(
             type = MessageType.REGISTER_USER,
-            content = "username=$username;password=$pass"
+            content = "username=$username;password=$pass;role=$role"
         )
         webSocketViewModel.sendMessage(socketMessage) // simple serialization for now
 
