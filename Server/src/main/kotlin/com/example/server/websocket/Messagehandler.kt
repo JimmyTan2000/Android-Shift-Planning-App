@@ -1,6 +1,9 @@
 package com.example.server.websocket
 
 
+import com.example.server.database.UserDao
+import com.example.server.model.Role
+import com.example.server.model.User
 import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.websocket.*
 import kotlinx.coroutines.CoroutineScope
@@ -9,8 +12,10 @@ import kotlinx.serialization.*
 import kotlinx.serialization.json.Json
 
 @Serializable
-enum class MessageType {
+enum class MessageType{
     REGISTER_USER,
+    ERROR,
+    LOGIN_USER,
 }
 
 @Serializable
@@ -40,33 +45,67 @@ object MessageHandler {
                 // Route based on type
                 when (msg.type) {
                     MessageType.REGISTER_USER -> handleRegister(session, msg.content)
+                    MessageType.ERROR -> TODO()
+                    MessageType.LOGIN_USER -> TODO()
                 }
 
             } catch (e: SerializationException) {
                 println("Failed to parse message: $text -> $e")
                 // Optional: send error back
-                sendError(session, "Invalid message format")
+                sendResponse(session, MessageType.ERROR, "Invalid message format")
             }
         }
     }
 
-    //no db logic yet, only printing that msg is being handled
+    //getting user credentials with string split for now. Websocket expect msg in String but not as object, there might be better way, that an object is deserialized, and we get the credentials from object attributes.
     private suspend fun handleRegister(session: DefaultWebSocketServerSession, content: String) {
-        println("Processing REGISTER_USER: $content")
+        try {
+            println("Processing REGISTER_USER: $content")
 
-        // TODO: parse content and interact with DB/DAO
+            val parts = content.split(";").associate {
+                val (key, value) = it.split("=", limit = 2)
+                key to value
+            }
+            val username = parts["username"] ?: ""
+            val password = parts["password"] ?: ""
+            val roleStr = parts["role"] ?: "USER" //default
 
-        //TODO -> register_sucess/fail?
-        val response = SocketMessage(
-            type = MessageType.REGISTER_USER,
-            content = "User registered successfully: $content"
-        )
-        session.send(json.encodeToString(response))
+            //handling invalid credentials
+            //Role invalid
+            val role = try {
+                Role.valueOf(roleStr.uppercase())  // will throw if not USER or ADMIN
+            } catch (e: IllegalArgumentException) {
+                sendResponse(session, MessageType.ERROR, "Invalid role: $roleStr. Must be USER or ADMIN")
+                return
+            }
+
+            val dao = UserDao()
+            val existingUser = dao.getAllUsers().find { it.name == username }
+
+            //user already exists
+            if (existingUser != null) {
+                sendResponse(session, MessageType.ERROR, "User already exists")
+                return
+            }
+
+            dao.insertUser(
+                User(
+                    name = username,
+                    password = password,
+                    role = role
+                )
+            )
+            sendResponse(session, MessageType.REGISTER_USER, "User registered successfully")
+            println("User inserted into DB: ${username}")
+
+        } catch (e: Exception) {
+            println("DB operation failed: $e")
+            sendResponse(session, MessageType.ERROR,"Registration failed: ${e.message}")
+        }
     }
 
     private suspend fun handleLogin(session: DefaultWebSocketServerSession, content: String) {
         println("Processing LOGIN_USER: $content")
-        // TODO: check credentials in DB
 
         val response = SocketMessage(
             type = TODO(),
@@ -75,11 +114,13 @@ object MessageHandler {
         session.send(json.encodeToString(response))
     }
 
-    private suspend fun sendError(session: DefaultWebSocketServerSession, message: String) {
-        val response = SocketMessage(
-            type = MessageType.REGISTER_USER, // or a generic ERROR type if you add one
-            content = message
-        )
-        session.send(json.encodeToString(response))
-    }
-}
+    private suspend fun sendResponse(
+        session: DefaultWebSocketServerSession,
+        type: MessageType,
+        message: String
+    ) {
+        val response = SocketMessage(type, message)
+        session.send(Json.encodeToString(response))
+    }}
+
+
