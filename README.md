@@ -19,12 +19,11 @@ Our app utilizes role-based access control to serve two main types of users: **U
 
 ---
 
-## Architecture
-* **Navigation:** Jetpack Compose Navigation
-* **Date/Time Handling:** ThreeTenABP (for robust, backward-compatible date calculations)
-* **Architecture:** MVVM (Model-View-ViewModel)
+## High-Level Architecture & Libraries Used
+We built this app using the standard Android Jetpack suite (Jetpack Compose for declarative UI, Jetpack Navigation, and AndroidX ViewModels). We strictly followed the **MVVM (Model-View-ViewModel)** architecture to separate our UI from our business logic.
 
-We strictly followed the **MVVM architecture** to separate our UI from our business logic, so that the codebase remains scalable, testable, and easy to maintain. By utilizing Compose's reactive state management (`SnapshotStateList` and `SnapshotStateMap`), our UI automatically and cleanly updates whenever the underlying data changes.
+**Third-Party Libraries Used:**
+* **ThreeTenABP (`com.jakewharton.threetenabp`):** Fulfills our robust date and time calculations. While the latest Android development standards are shifting toward native API desugaring, we utilized this established library for our prototype to quickly backport the modern `java.time` APIs (like `LocalDate` and `YearMonth`) to older Android devices. We use it extensively in our `CalendarGrid`, `CalendarScreen`, and `MonthSelector` components to safely calculate week offsets, identify days of the week, and manage calendar UI logic reliably without requiring complex Gradle compiler configurations.
 
 ---
 
