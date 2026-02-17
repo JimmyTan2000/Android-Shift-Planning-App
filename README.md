@@ -28,7 +28,7 @@ We strictly followed the **MVVM architecture** to separate our UI from our busin
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 Our codebase is organized by feature and architectural layer within the `com.example.shiftplanningapp` package:
 
@@ -66,7 +66,7 @@ Handles moving between the screens.
 
 ---
 
-## 🧪 How to Test Data
+## How to Test Data
 
 Because we are using in-memory repositories for this build, you can immediately test the functionality using these pre-configured accounts:
 
