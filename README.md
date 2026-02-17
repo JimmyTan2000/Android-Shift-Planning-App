@@ -2,6 +2,9 @@
 
 Welcome to the **Shift Planner App**! We built this native Android application to streamline employee scheduling and shift management. Using modern Android development practices, our app provides a responsive, intuitive interface for both staff and administrators to coordinate work schedules seamlessly.
 
+## Important Notes
+This codebase currently uses in memory database and serves as an easy entry point for code testing. For persistent memory, refer to the `main` branch.
+
 ## Key Features
 
 Our app utilizes role-based access control to serve two main types of users: **Users (Employees)** and **Admins (Managers)**.
