@@ -12,7 +12,5 @@ data class ShiftEntry(val username: String, var status: ShiftStatus)
 
 data class CalendarDay(
     val dayName: String,
-    // CHANGED: MutableMap -> SnapshotStateMap
-    // This ensures adding a new TimeSlot (Key) triggers a UI update
     val shifts: SnapshotStateMap<Int, SnapshotStateMap<TimeSlot, SnapshotStateList<ShiftEntry>>> = mutableStateMapOf()
 )

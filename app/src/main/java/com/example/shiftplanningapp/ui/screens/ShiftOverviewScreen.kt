@@ -28,7 +28,7 @@ fun ShiftOverviewScreen(vm: MainViewModel, navController: NavHostController) {
 
         CalendarGrid(
             month = currentMonth,
-            vm = vm, // [NEW] Pass the ViewModel here
+            vm = vm,
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 8.dp)

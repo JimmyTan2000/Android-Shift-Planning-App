@@ -34,8 +34,6 @@ import java.util.Locale
 
 @Composable
 fun CalendarScreen(vm: MainViewModel, navController: NavHostController) {
-
-    // Fixed: Switched to LocalDate so we don't get negative days anymore
     // Anchoring to Monday since we only show the 5-day view
     val initialMonday = remember { LocalDate.now().with(DayOfWeek.MONDAY) }
     var currentMonday by remember { mutableStateOf(initialMonday) }
@@ -241,9 +239,7 @@ fun ShiftCard(
                 val userBg = if (isApproved) Color(0xFFF1F8E9) else Color.White
                 val userBorder = if (isApproved) Color(0xFF2E7D32) else Color.Black
 
-                // We need to re-apply the specific user background to the row specifically
-                // or just accept the outer box is white.
-                // To keep it simple, we render the Row content:
+                // Render the Row content:
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

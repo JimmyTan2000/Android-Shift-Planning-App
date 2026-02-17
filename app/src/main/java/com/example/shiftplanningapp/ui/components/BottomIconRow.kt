@@ -50,7 +50,6 @@ fun BottomIconRow(vm: MainViewModel,navController: NavHostController) {
                 .background(Color.LightGray, RoundedCornerShape(8.dp))
                 .size(60.dp)
         ) {
-            // Change Icon based on role? (Optional, but "AssignmentTurnedIn" works for both)
             Icon(Icons.Default.AssignmentTurnedIn, contentDescription = "Overview")
         }
 

@@ -17,11 +17,9 @@ object ShiftRepository {
         CalendarDay("Fri")
     )
 
-    // The return type must explicitly be SnapshotStateMap to match the Model
     fun getWeekMap(dayIndex: Int, weekOffset: Int): SnapshotStateMap<TimeSlot, SnapshotStateList<ShiftEntry>> {
         val day = calendarDays[dayIndex]
 
-        // If the week doesn't exist, create it as a SnapshotStateMap
         if (!day.shifts.containsKey(weekOffset)) {
             day.shifts[weekOffset] = mutableStateMapOf()
         }

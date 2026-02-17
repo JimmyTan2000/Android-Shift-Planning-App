@@ -21,8 +21,6 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun AdminDashboardScreen(vm: MainViewModel, navController: NavHostController) {
-    // Read the list directly.
-    // Since it's a StateList, Compose observes it automatically.
     val requests = vm.pendingRequests
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
@@ -97,18 +95,16 @@ fun RequestCard(req: PendingRequest, onApprove: () -> Unit, onReject: () -> Unit
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // [CHANGED] Metadata Column
+                // Metadata Column
                 Column(Modifier.weight(1f)) {
                     Text(text = req.entry.username, fontWeight = FontWeight.Bold, fontSize = 18.sp)
 
-                    // Spacer for a little breathing room
                     Spacer(modifier = Modifier.height(4.dp))
 
                     // Line 1: Date (Always on its own line)
                     Text(text = req.dateDisplay, color = Color.Gray, fontSize = 14.sp)
 
                     // Line 2: Shift Slot (Always on its own line below date)
-                    // This ensures "NIGHT" and "MORNING" look exactly the same
                     Text(text = req.slot.toString(), color = Color.Gray, fontSize = 14.sp)
                 }
 

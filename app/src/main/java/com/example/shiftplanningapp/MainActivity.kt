@@ -16,16 +16,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        //initialize ThreeTenABP
         AndroidThreeTen.init(this)
 
         setContent {
             MaterialTheme{
-                // Create ViewModel and NavController
                 val mainViewModel: MainViewModel = viewModel()
                 val navController = rememberNavController()
-
-                // Set up navigation graph
                 AppNavGraph(navController, mainViewModel)
             }
         }

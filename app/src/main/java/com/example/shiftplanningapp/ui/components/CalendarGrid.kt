@@ -156,7 +156,7 @@ private fun StatusDot(status: ShiftStatus, modifier: Modifier = Modifier) {
     val color = if (status == ShiftStatus.APPROVED) Color(0xFF2E7D32) else Color.Gray
     Box(
         modifier = modifier
-            .size(10.dp) // Made slightly larger to be more obvious
+            .size(10.dp)
             .background(color, CircleShape)
     )
 }

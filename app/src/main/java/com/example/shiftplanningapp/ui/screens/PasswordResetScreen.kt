@@ -25,8 +25,6 @@ fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
     val context = LocalContext.current
 
     Column(Modifier.fillMaxSize().background(Color.White), horizontalAlignment = Alignment.CenterHorizontally) {
-
-        // CHANGED: Replaced manual header with TopBar to support the Back button
         TopBar(
             showBack = true,
             title = "Password Reset",
@@ -67,9 +65,6 @@ fun PasswordResetScreen(vm: MainViewModel, navController: NavHostController) {
                     if (pass != rePass) {
                         Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
                     } else {
-                        // CHANGED: Call the real function in ViewModel
-                        // Note: passing 'email' variable because that's the text field name,
-                        // but we should type the username "Jimmy" there.
                         val success = vm.resetPassword(username, pass)
 
                         if (success) {

@@ -32,8 +32,6 @@ fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
         Modifier.fillMaxSize().background(Color.White),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
-        // TopBar with back arrow
         TopBar(showBack = true, title = "Register", onBack = { navController.navigate(NavRoutes.Login) })
 
         Spacer(Modifier.height(30.dp))
