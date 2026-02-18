@@ -33,6 +33,7 @@ class WebSocketViewModel : ViewModel() {
     val messages = _messages.asStateFlow()
 
     var onRegisterResponse: ((String) -> Unit)? = null  // set by AuthVM
+    var onLoginResponse: ((String) -> Unit)? = null  // set by AuthVM
     // Connect to WebSocket
     fun connect() {
         if (session != null) return  // already connected
@@ -122,6 +123,11 @@ class WebSocketViewModel : ViewModel() {
                 }
 
             // MessageType.LOGIN_USER -> { /* handle login */ }
+                MessageType.LOGIN_USER -> {
+                    // Use vmManager reference or a callback approach to avoid passing authVM directly
+                    onLoginResponse?.invoke(socketMessage.content)
+                    Log.d("WebSocketVM", "Handled LOGIN_USER: ${socketMessage.content}")
+                }
             }
 
         } catch (e: Exception) {

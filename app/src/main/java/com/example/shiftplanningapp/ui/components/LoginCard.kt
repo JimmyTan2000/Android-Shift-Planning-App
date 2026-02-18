@@ -1,10 +1,12 @@
 package com.example.shiftplanningapp.ui.components
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -14,9 +16,21 @@ import com.example.shiftplanningapp.viewmodel.ViewModelManager
 @Composable
 fun LoginCard(vmManager: ViewModelManager,navController: NavHostController) {
 
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var errorMsg by remember { mutableStateOf<String?>(null) }
+    val authVM = vmManager.authVM
+    val loginResult by authVM.loginResult.collectAsState()
+    val context = LocalContext.current
+
+    LaunchedEffect(loginResult) {
+        loginResult?.let { message ->
+            //simply show notification, no navigation
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+
+
+            authVM.clearLoginState()
+        }
+    }
+
+
 
     Card(
         modifier = Modifier
@@ -36,8 +50,8 @@ fun LoginCard(vmManager: ViewModelManager,navController: NavHostController) {
             //============================= Text Fields ================================/
             // Email field
             AppTextField(
-                value = username,
-                onValueChange = { username = it },
+                value = authVM.loginUsername,
+                onValueChange = { authVM.loginUsername = it },
                 label =
                     "Username"
             )
@@ -50,8 +64,8 @@ fun LoginCard(vmManager: ViewModelManager,navController: NavHostController) {
 
             // Password field
             AppTextField(
-                value = password,
-                onValueChange = { password = it },
+                value = authVM.loginPassword,
+                onValueChange = { authVM.loginPassword = it },
                 label =
                     "Password",
                 isPassword =
@@ -67,18 +81,12 @@ fun LoginCard(vmManager: ViewModelManager,navController: NavHostController) {
             // Login button
             Button(
                 onClick = {
-                    // Try to log in with the text from the fields
-                    val success = vmManager.authVM.login(username, password)
-
-                    if (success) {
-                        // clear errors and navigate
-                        errorMsg = null
-                        navController.navigate(NavRoutes.Home) {
-                            // Clears Login from the back stack so 'Back' doesn't return to Login
-                            popUpTo(NavRoutes.Login) { inclusive = true }
-                        }
+                    //local checks
+                    if (authVM.loginUsername.isBlank() || authVM.loginPassword.isBlank()) {
+                        Toast.makeText(context, "Please fill all fields", Toast.LENGTH_SHORT).show()
                     } else {
-                        errorMsg = "Invalid Username or Password"
+                        //send websocket msg if local checks passed
+                        authVM.broadcastLogin(authVM.loginUsername, authVM.loginPassword)
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
@@ -93,10 +101,7 @@ fun LoginCard(vmManager: ViewModelManager,navController: NavHostController) {
                 )
             }
 
-            if (errorMsg != null) {
-                Text(errorMsg!!, color = Color.Red, fontSize = 12.sp)
-            }
-
+//=====================================================================================================//
             // Reset password button
             TextButton(
                 onClick = {

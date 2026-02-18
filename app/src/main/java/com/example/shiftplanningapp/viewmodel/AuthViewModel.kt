@@ -27,7 +27,8 @@ import kotlinx.coroutines.launch
  */
 class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewModel() {
 
-    // ========================== AUTH STATES ==========================
+    // ========================== LOGIN STATES ==========================
+    //stores the successfuly loginin user -> TODO()
     var currentUser by mutableStateOf<User?>(null)
 
     val loggedInUser: String
@@ -36,12 +37,23 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     val userRole: Role
         get() = currentUser?.role ?: Role.USER
 
+    //current typed fields
+    var loginUsername by mutableStateOf("")
+    var loginPassword by mutableStateOf("")
+
+    private val _loginResult = MutableStateFlow<String?>(null)
+    val loginResult: StateFlow<String?> = _loginResult
+
+
+
+    // ========================== REGISTER STATES ==========================
     // Temporary states for user input in forms
-    var username by mutableStateOf("")
-    var password by mutableStateOf("")
-    var confirmPassword by mutableStateOf("")
-    var selectedRole by mutableStateOf(Role.USER)
-    var dropdownExpanded by mutableStateOf(false)
+    var registerUsername by mutableStateOf("")
+    var registerPassword by mutableStateOf("")
+    var registerConfirmPassword by mutableStateOf("")
+    var registerSelectedRole by mutableStateOf(Role.USER)
+    var registerDropdownExpanded by mutableStateOf(false)
+
 
     private val _isRegistering = MutableStateFlow(false)
     val isRegistering: StateFlow<Boolean> = _isRegistering
@@ -50,10 +62,15 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     val registerResult: StateFlow<String?> = _registerResult
 
 
+    //called after constructor
     init {
         // Register callback with WebSocketVM
         webSocketViewModel.onRegisterResponse = { message ->
             onRegisterResponse(message)
+        }
+
+        webSocketViewModel.onLoginResponse = { message ->
+            onLoginResponse(message)
         }
     }
 
@@ -78,15 +95,6 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     }
 
     // ========================== AUTH METHODS ==========================
-    fun login(username: String, pass: String): Boolean {
-        // This is local check; later can delegate to server
-        val foundUser = UserRepository.getUser(username)
-        if (foundUser != null && foundUser.password == pass) {
-            currentUser = foundUser
-            return true
-        }
-        return false
-    }
 
     fun resetPassword(username: String, newPass: String): Boolean {
         return UserRepository.updatePassword(username, newPass)
@@ -112,14 +120,33 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
 
     //clear all register state after register attempt
     fun clearRegisterState() {
-        username = ""
-        password = ""
-        confirmPassword = ""
-        selectedRole = Role.USER
-        dropdownExpanded = false
+        registerUsername = ""
+        registerPassword = ""
+        registerConfirmPassword = ""
+        registerSelectedRole = Role.USER
+        registerDropdownExpanded = false
         _isRegistering.value = false
         _registerResult.value = null
     }
 
+    fun broadcastLogin(username: String, pass: String) {
+        _loginResult.value = null
+
+        val socketMessage = SocketMessage(
+            type = MessageType.LOGIN_USER,
+            content = "username=$username;password=$pass"
+        )
+        webSocketViewModel.sendMessage(socketMessage)
+    }
+
+    fun onLoginResponse(message: String) {
+        _loginResult.value = message
+    }
+
+    fun clearLoginState() {
+        loginUsername = ""
+        loginPassword = ""
+        _loginResult.value = null
+    }
 
 }

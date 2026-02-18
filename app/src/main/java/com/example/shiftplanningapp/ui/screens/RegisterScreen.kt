@@ -65,22 +65,22 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
         Spacer(Modifier.height(30.dp))
 
         Column(modifier = Modifier.padding(32.dp)) {
-            AppTextField(value = authVM.username, onValueChange = { authVM.username = it }, label = "Username")
+            AppTextField(value = authVM.registerUsername, onValueChange = { authVM.registerUsername = it }, label = "Username")
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = authVM.password, onValueChange = { authVM.password = it }, label = "Password", isPassword = true)
+            AppTextField(value = authVM.registerPassword, onValueChange = { authVM.registerPassword = it }, label = "Password", isPassword = true)
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = authVM.confirmPassword, onValueChange = { authVM.confirmPassword = it }, label = "Confirm Password", isPassword = true)
+            AppTextField(value = authVM.registerConfirmPassword, onValueChange = { authVM.registerConfirmPassword = it }, label = "Confirm Password", isPassword = true)
             Spacer(Modifier.height(16.dp))
 
             // Role dropdown
             RoleDropdown(
-                selectedRole = authVM.selectedRole,
+                selectedRole = authVM.registerSelectedRole,
                 expanded = expanded,
                 onClick = { expanded = true },
                 onDismiss = { expanded = false },
-                onSelect = { authVM.selectedRole = it; expanded = false }
+                onSelect = { authVM.registerSelectedRole = it; expanded = false }
             )
 
             Spacer(Modifier.height(30.dp))
@@ -89,16 +89,16 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
             Button(
                 onClick = {
                     // 1. Check if passwords match
-                    if (authVM.password != authVM.confirmPassword) {
+                    if (authVM.registerPassword != authVM.registerConfirmPassword) {
                         Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
                     }
                     // 2. Check if fields are empty
-                    else if (authVM.username.isBlank() || authVM.password.isBlank()) {
+                    else if (authVM.registerUsername.isBlank() || authVM.registerPassword.isBlank()) {
                         Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
                     }
                     // 3. changed existence check into server, render server response
                     else {
-                        vmManager.authVM.broadcastRegister(authVM.username,authVM.password,authVM.selectedRole)
+                        vmManager.authVM.broadcastRegister(authVM.registerUsername,authVM.registerPassword,authVM.registerSelectedRole)
 
                     }
                 },
