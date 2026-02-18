@@ -110,5 +110,16 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
         _registerResult.value = message
     }
 
+    //clear all register state after register attempt
+    fun clearRegisterState() {
+        username = ""
+        password = ""
+        confirmPassword = ""
+        selectedRole = Role.USER
+        dropdownExpanded = false
+        _isRegistering.value = false
+        _registerResult.value = null
+    }
+
 
 }

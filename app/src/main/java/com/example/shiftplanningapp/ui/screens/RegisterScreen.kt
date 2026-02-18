@@ -37,6 +37,7 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
     var expanded by remember { mutableStateOf(false) }
 
 
+
     // React to server response
     LaunchedEffect(registerResult) {
 
@@ -47,6 +48,8 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
             if (message.contains("success", ignoreCase = true)) {
                 navController.navigate(NavRoutes.Login)
             }
+            //reset state after handling
+            authVM.clearRegisterState()
         }
     }
 
