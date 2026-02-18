@@ -60,7 +60,7 @@ object MessageHandler {
     //getting user credentials with string split for now. Websocket expect msg in String but not as object, there might be better way, that an object is deserialized, and we get the credentials from object attributes.
     private suspend fun handleRegister(session: DefaultWebSocketServerSession, content: String) {
         try {
-            println("Processing REGISTER_USER: $content")
+            println("MsgHandler: Handling REGISTER_USER: $content")
 
             val parts = content.split(";").associate {
                 val (key, value) = it.split("=", limit = 2)
@@ -96,7 +96,7 @@ object MessageHandler {
                 )
             )
             sendResponse(session, MessageType.REGISTER_USER, "User registered successfully")
-            println("User inserted into DB: ${username}")
+            println("Msg Handler: Register successful, sent the response back. ${username}")
 
         } catch (e: Exception) {
             println("DB operation failed: $e")

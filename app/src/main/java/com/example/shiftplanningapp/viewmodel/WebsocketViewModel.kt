@@ -3,6 +3,7 @@ package com.example.shiftplanningapp.viewmodel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.shiftplanningapp.model.MessageType
 import com.example.shiftplanningapp.model.SocketMessage
 import com.example.shiftplanningapp.network.CURRENT_HOST
 import com.example.shiftplanningapp.network.Client
@@ -31,6 +32,7 @@ class WebSocketViewModel : ViewModel() {
     private val _messages = MutableStateFlow<List<String>>(emptyList())
     val messages = _messages.asStateFlow()
 
+    var onRegisterResponse: ((String) -> Unit)? = null  // set by AuthVM
     // Connect to WebSocket
     fun connect() {
         if (session != null) return  // already connected
@@ -58,6 +60,8 @@ class WebSocketViewModel : ViewModel() {
 
                             // Update StateFlow
                             _messages.value = _messages.value + text
+                            // Handle message
+                            handleIncoming(text)
                         }
                     }
                 }
@@ -101,4 +105,28 @@ class WebSocketViewModel : ViewModel() {
         super.onCleared()
         disconnect()
     }
+
+    // Handle incoming messages
+    private fun handleIncoming(text: String) {
+        try {
+            val socketMessage = Json.decodeFromString<SocketMessage>(text)
+
+            when (socketMessage.type) {
+                MessageType.REGISTER_USER-> {
+                    onRegisterResponse?.invoke(socketMessage.content)
+                    Log.d("WebSocketVM", "Handled REGISTER_USER: ${socketMessage.content}")
+                }
+                MessageType.ERROR -> {
+                    onRegisterResponse?.invoke(socketMessage.content)
+                    Log.d("WebSocketVM", "Handled ERROR: ${socketMessage.content}")
+                }
+
+            // MessageType.LOGIN_USER -> { /* handle login */ }
+            }
+
+        } catch (e: Exception) {
+            Log.e("WebSocketVM", "Failed to handle incoming: $e")
+        }
+    }
+
 }

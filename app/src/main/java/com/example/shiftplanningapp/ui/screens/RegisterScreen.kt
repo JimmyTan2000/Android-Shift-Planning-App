@@ -13,10 +13,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.shiftplanningapp.model.MessageType
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.model.Role
+import com.example.shiftplanningapp.model.SocketMessage
+import com.example.shiftplanningapp.ui.components.LoadingOverlay
 import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 
@@ -27,8 +30,25 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
     val authVM = vmManager.authVM
     val context = LocalContext.current
 
+    val isRegistering by authVM.isRegistering.collectAsState()
+    val registerResult by authVM.registerResult.collectAsState()
+
     //pure UI state only needed in this one screen
     var expanded by remember { mutableStateOf(false) }
+
+
+    // React to server response
+    LaunchedEffect(registerResult) {
+
+        registerResult?.let { message ->
+
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+
+            if (message.contains("success", ignoreCase = true)) {
+                navController.navigate(NavRoutes.Login)
+            }
+        }
+    }
 
 
     Column(
@@ -73,25 +93,30 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
                     else if (authVM.username.isBlank() || authVM.password.isBlank()) {
                         Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
                     }
-                    // 3. Attempt Registration
+                    // 3. changed existence check into server, render server response
                     else {
-                        val success = vmManager.authVM.register(authVM.username, authVM.password, authVM.selectedRole)
+                        vmManager.authVM.broadcastRegister(authVM.username,authVM.password,authVM.selectedRole)
 
-                        if (success) {
-                            Toast.makeText(context, "Account created successfully", Toast.LENGTH_SHORT).show()
-                            navController.navigate(NavRoutes.Login)
-                        } else {
-                            // Handle duplicate user
-                            Toast.makeText(context, "Username already exists in the database", Toast.LENGTH_SHORT).show()
-                        }
                     }
                 },
+                enabled = !isRegistering,
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Confirm")
             }
+
+
+
+
         }
+
+            LoadingOverlay(
+                isVisible = isRegistering,
+                message = if (registerResult != null) registerResult!! else "Waiting for server response..."
+            )
+
+
     }
 }
 

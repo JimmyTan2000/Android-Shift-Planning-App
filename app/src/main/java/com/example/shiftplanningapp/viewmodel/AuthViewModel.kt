@@ -17,6 +17,7 @@ import io.ktor.client.plugins.websocket.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
@@ -42,6 +43,19 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     var selectedRole by mutableStateOf(Role.USER)
     var dropdownExpanded by mutableStateOf(false)
 
+    private val _isRegistering = MutableStateFlow(false)
+    val isRegistering: StateFlow<Boolean> = _isRegistering
+
+    private val _registerResult = MutableStateFlow<String?>(null)
+    val registerResult: StateFlow<String?> = _registerResult
+
+
+    init {
+        // Register callback with WebSocketVM
+        webSocketViewModel.onRegisterResponse = { message ->
+            onRegisterResponse(message)
+        }
+    }
 
     // ========================== WEBSOCKET ==========================
     private var session: DefaultClientWebSocketSession? = null
@@ -78,10 +92,9 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
         return UserRepository.updatePassword(username, newPass)
     }
 
-    fun register(username: String, pass: String, role: Role): Boolean {
-        //local check
-        val newUser = User(username, role, pass)
-        val success = UserRepository.addUser(newUser)
+    fun broadcastRegister(username: String, pass: String, role: Role) {
+        _isRegistering.value = true
+        _registerResult.value = null
 
         // Send WS message to server even if DB not connected yet
         val socketMessage = SocketMessage(
@@ -90,6 +103,12 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
         )
         webSocketViewModel.sendMessage(socketMessage) // simple serialization for now
 
-        return success
     }
+
+    fun onRegisterResponse(message: String) {
+        _isRegistering.value = false
+        _registerResult.value = message
+    }
+
+
 }
