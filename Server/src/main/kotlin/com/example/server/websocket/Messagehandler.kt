@@ -14,8 +14,10 @@ import kotlinx.serialization.json.Json
 @Serializable
 enum class MessageType{
     REGISTER_USER,
-    ERROR,
+    REGISTER_ERROR,
     LOGIN_USER,
+    LOGIN_ERROR,
+    ERROR
 }
 
 @Serializable
@@ -42,11 +44,15 @@ object MessageHandler {
                 val msg = json.decodeFromString<SocketMessage>(text)
                 println("Server handling message of type ${msg.type}: ${msg.content}")
 
-                // Route based on type
+
                 when (msg.type) {
                     MessageType.REGISTER_USER -> handleRegister(session, msg.content)
+                    MessageType.LOGIN_USER -> handleLogin(session,msg.content)
+
+                    //these are types for server to send, not to handle
+                    MessageType.REGISTER_ERROR -> TODO()
+                    MessageType.LOGIN_ERROR -> TODO()
                     MessageType.ERROR -> TODO()
-                    MessageType.LOGIN_USER -> TODO()
                 }
 
             } catch (e: SerializationException) {
@@ -84,7 +90,7 @@ object MessageHandler {
 
             //user already exists
             if (existingUser != null) {
-                sendResponse(session, MessageType.ERROR, "User already exists")
+                sendResponse(session, MessageType.REGISTER_ERROR, "User already exists")
                 return
             }
 
@@ -100,18 +106,41 @@ object MessageHandler {
 
         } catch (e: Exception) {
             println("DB operation failed: $e")
-            sendResponse(session, MessageType.ERROR,"Registration failed: ${e.message}")
+            sendResponse(session, MessageType.REGISTER_ERROR,"Registration failed: ${e.message}")
         }
     }
 
     private suspend fun handleLogin(session: DefaultWebSocketServerSession, content: String) {
-        println("Processing LOGIN_USER: $content")
+        println("MsgHandler: Handling LOGIN_USER: $content")
 
-        val response = SocketMessage(
-            type = TODO(),
-            content = "Login successful: $content"
+        val parts = content.split(";").associate {
+            val (key, value) = it.split("=", limit = 2)
+            key to value
+        }
+
+        val username = parts["username"] ?: ""
+        val password = parts["password"] ?: ""
+
+        val dao = UserDao()
+        val user = dao.getAllUsers().find {
+            it.name == username && it.password == password
+        }
+
+        //user doesn't exit in db
+        if (user == null) {
+            sendResponse(session, MessageType.LOGIN_ERROR, "Invalid username or password")
+            return
+        }
+
+        val responseContent =
+            "Login successful: username=${user.name};role=${user.role}"
+
+        sendResponse(
+            session,
+            MessageType.LOGIN_USER,
+            responseContent
         )
-        session.send(json.encodeToString(response))
+        println("MsgHandler: Login successful for ${user.name}")
     }
 
     private suspend fun sendResponse(

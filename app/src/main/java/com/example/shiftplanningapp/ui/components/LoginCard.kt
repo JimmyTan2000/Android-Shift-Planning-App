@@ -22,11 +22,18 @@ fun LoginCard(vmManager: ViewModelManager,navController: NavHostController) {
 
     LaunchedEffect(loginResult) {
         loginResult?.let { message ->
-            //simply show notification, no navigation
+            //notification based on serverResponse
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            val isError = message.contains("Invalid", ignoreCase = true)
 
+            if (!isError) {
+                //login success->navigate to homeview
+                navController.navigate(NavRoutes.Home) {
+                    popUpTo(NavRoutes.Login) { inclusive = true }
+                }
 
-            authVM.clearLoginState()
+                authVM.clearLoginState()
+            }
         }
     }
 

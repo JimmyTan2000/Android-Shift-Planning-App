@@ -5,8 +5,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class MessageType {
     REGISTER_USER,
-    ERROR,
-    LOGIN_USER
+    REGISTER_ERROR,
+    LOGIN_USER,
+    LOGIN_ERROR,
+    ERROR
 }
 
 @Serializable

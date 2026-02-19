@@ -140,6 +140,30 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     }
 
     fun onLoginResponse(message: String) {
+    //store the currentUser attribute for later - conditional rendering
+        if (message.contains("username=")) {
+            // SUCCESS case
+            val parts = message.split(";").associate {
+                val (key, value) = it.split("=", limit = 2)
+                key to value
+            }
+
+            val username = parts["username"] ?: ""
+            val roleStr = parts["role"] ?: "USER"
+
+            val role = try {
+                Role.valueOf(roleStr.uppercase())
+            } catch (e: Exception) {
+                Role.USER
+            }
+
+            currentUser = User(
+                username = username,
+                password = "",
+                role = role
+            )
+        }
+
         _loginResult.value = message
     }
 

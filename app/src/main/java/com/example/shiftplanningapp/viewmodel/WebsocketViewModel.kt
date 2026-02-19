@@ -117,9 +117,9 @@ class WebSocketViewModel : ViewModel() {
                     onRegisterResponse?.invoke(socketMessage.content)
                     Log.d("WebSocketVM", "Handled REGISTER_USER: ${socketMessage.content}")
                 }
-                MessageType.ERROR -> {
+                MessageType.REGISTER_ERROR -> {
                     onRegisterResponse?.invoke(socketMessage.content)
-                    Log.d("WebSocketVM", "Handled ERROR: ${socketMessage.content}")
+                    Log.d("WebSocketVM", "Handled REGISTER_ERROR: ${socketMessage.content}")
                 }
 
             // MessageType.LOGIN_USER -> { /* handle login */ }
@@ -127,6 +127,16 @@ class WebSocketViewModel : ViewModel() {
                     // Use vmManager reference or a callback approach to avoid passing authVM directly
                     onLoginResponse?.invoke(socketMessage.content)
                     Log.d("WebSocketVM", "Handled LOGIN_USER: ${socketMessage.content}")
+                }
+
+                MessageType.LOGIN_ERROR -> {
+                    onLoginResponse?.invoke(socketMessage.content)
+                    Log.d("WebSocketVM", "Handled LOGIN_ERROR: ${socketMessage.content}")
+                }
+
+                //don't need to do anything
+                MessageType.ERROR -> {
+                    Log.d("WebSocketVM", "Received msg from type ERROR: ${socketMessage.content}")
                 }
             }
 
