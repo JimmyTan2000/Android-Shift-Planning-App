@@ -7,7 +7,7 @@ import org.jetbrains.exposed.sql.transactions.transaction
 object DatabaseFactory {
     fun init() {
         Database.connect(
-            url = "jdbc:postgresql://100.66.221.61/postgres",
+            url = "jdbc:postgresql://100.86.55.122/postgres",
             driver = "org.postgresql.Driver",
             user = "postgres",
             password = "shiftplanner3321"
