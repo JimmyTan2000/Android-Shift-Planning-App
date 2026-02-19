@@ -1,15 +1,15 @@
 package com.example.server.model
 
 import kotlinx.serialization.Serializable
-import java.time.LocalDate
+import java.time.Instant
 
 @Serializable
 data class Shift(
     val id: Int = 0,
     val username: String,
-    val date: String,             // store as "2026-02-19"
-    val slot: String,             // "MORNING"/"NIGHT"
+    val date: String,
+    val slot: String,
     var status: String = "PENDING",
-    val createdAt: String = java.time.Instant.now().toString(), // ISO timestamp
+    val createdAt: String = Instant.now().toString(),
     var updatedAt: String? = null
 )

@@ -4,6 +4,6 @@ data class PendingRequest(
     val dayIndex: Int,
     val weekOffset: Int,
     val slot: TimeSlot,
-    val entry: ShiftEntry,
+    val shift: Shift,
     val dateDisplay: String
 )

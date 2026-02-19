@@ -28,7 +28,6 @@ import kotlinx.coroutines.launch
 class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewModel() {
 
     // ========================== LOGIN STATES ==========================
-    //stores the successfuly loginin user -> TODO()
     var currentUser by mutableStateOf<User?>(null)
 
     val loggedInUser: String
@@ -117,7 +116,7 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
             type = MessageType.REGISTER_USER,
             content = "username=$username;password=$pass;role=$role"
         )
-        webSocketViewModel.sendMessage(socketMessage) // simple serialization for now
+        webSocketViewModel.sendMessage(socketMessage)
 
     }
 

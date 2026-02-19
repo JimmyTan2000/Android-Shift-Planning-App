@@ -1,10 +1,10 @@
 package com.example.server.database
 
-
 import com.example.server.model.Shift
 import org.jetbrains.exposed.sql.*
+import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.transactions.transaction
-import java.time.LocalDate
+import java.time.Instant
 
 class ShiftDao {
 
@@ -22,23 +22,25 @@ class ShiftDao {
     fun updateShiftStatus(id: Int, newStatus: String) = transaction {
         ShiftsTable.update({ ShiftsTable.id eq id }) {
             it[status] = newStatus
-            it[updatedAt] = java.time.Instant.now().toString()
+            it[updatedAt] = Instant.now().toString()
         }
     }
 
-
-    fun getUserShifts(username: String): List<Shift> = transaction {
-        ShiftsTable.select { ShiftsTable.username eq username }
-            .map {
-                Shift(
-                    id = it[ShiftsTable.id],
-                    username = it[ShiftsTable.username],
-                    date = it[ShiftsTable.date],
-                    slot = it[ShiftsTable.slot],
-                    status = it[ShiftsTable.status]
-                )
-            }
+    fun deleteShift(id: Int) = transaction {
+        ShiftsTable.deleteWhere { ShiftsTable.id eq id }
     }
 
-
+    fun getAllShifts(): List<Shift> = transaction {
+        ShiftsTable.selectAll().map {
+            Shift(
+                id = it[ShiftsTable.id],
+                username = it[ShiftsTable.username],
+                date = it[ShiftsTable.date],
+                slot = it[ShiftsTable.slot],
+                status = it[ShiftsTable.status],
+                createdAt = it[ShiftsTable.createdAt],
+                updatedAt = it[ShiftsTable.updatedAt]
+            )
+        }
+    }
 }
