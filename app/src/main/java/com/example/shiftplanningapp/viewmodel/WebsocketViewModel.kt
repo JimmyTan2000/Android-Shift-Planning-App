@@ -3,97 +3,110 @@ package com.example.shiftplanningapp.viewmodel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.shiftplanningapp.model.MessageType
+import com.example.shiftplanningapp.model.SocketMessage
+import com.example.shiftplanningapp.network.CURRENT_HOST
 import com.example.shiftplanningapp.network.Client
 import io.ktor.client.plugins.websocket.*
 import io.ktor.client.request.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
-/**
- * ViewModel to manage persistent WebSocket connection.
- * Connects at app start, receives live updates from server, and exposes them to the UI.
- */
 class WebSocketViewModel : ViewModel() {
 
-    private var webSocketJob: Job? = null
+    private var session: DefaultClientWebSocketSession? = null
 
-    // StateFlow to store incoming messages
     private val _messages = MutableStateFlow<List<String>>(emptyList())
     val messages = _messages.asStateFlow()
 
-    // Connect to WebSocket
+    var onRegisterResponse: ((String) -> Unit)? = null
+    var onLoginResponse: ((String) -> Unit)? = null
+    var onPwResetResponse: ((String) -> Unit)? = null
+    var onShiftsDataReceived: ((String) -> Unit)? = null
+
     fun connect() {
-        if (webSocketJob != null) return  // already connected
+        if (session != null) return
 
-        webSocketJob = viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(Dispatchers.IO) {
             try {
-                Log.d("WebSocketVM", "Connect() called")
-
                 Client.httpClient.webSocket(
                     method = io.ktor.http.HttpMethod.Get,
-                    host ="10.0.2.2" , //real ip: "192.168.56.1", emulator: "10.0.2.2"
+                    host = CURRENT_HOST,
                     port = 8080,
                     path = "/updates"
                 ) {
-                    Log.d("WebSocketVM", "Connected to server")
-
+                    session = this
                     send("HELLO_FROM_ANDROID")
 
-                    // Listen for incoming messages
+                    sendMessage(SocketMessage(MessageType.FETCH_SHIFTS, ""))
+
                     for (frame in incoming) {
                         if (frame is Frame.Text) {
                             val text = frame.readText()
-                            Log.d("WebSocketVM", "Received: $text")
-
-                            // Update StateFlow
                             _messages.value = _messages.value + text
+                            handleIncoming(text)
                         }
                     }
                 }
             } catch (e: Exception) {
                 Log.e("WebSocketVM", "WebSocket error: $e")
+            } finally {
+                session = null
             }
         }
     }
 
-    // Send a message to the server
-    fun sendMessage(message: String) {
-        webSocketJob?.let { job ->
-            if (job.isActive) {
-                viewModelScope.launch(Dispatchers.IO) {
-                    try {
-                        Client.httpClient.webSocket(
-                            method = io.ktor.http.HttpMethod.Get,
-                            host = "192.168.56.1",
-                            port = 8080,
-                            path = "/updates"
-                        ) {
-                            send(message)
-                        }
-                    } catch (e: Exception) {
-                        Log.e("WebSocketVM", "Failed to send: $e")
-                    }
-                }
+    fun sendMessage(socketMessage: SocketMessage) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val jsonString = Json.encodeToString(socketMessage)
+                session?.send(jsonString) ?: Log.e("WebSocketVM", "No active session")
+            } catch (e: Exception) {
+                Log.e("WebSocketVM", "Failed to send: $e")
             }
         }
     }
 
-    // Disconnect cleanly
     fun disconnect() {
         viewModelScope.launch(Dispatchers.IO) {
-            webSocketJob?.cancelAndJoin()
-            webSocketJob = null
-            Log.d("WebSocketVM", "Disconnected from server")
+            session?.close()
+            session = null
         }
     }
 
     override fun onCleared() {
         super.onCleared()
         disconnect()
+    }
+
+    private fun handleIncoming(text: String) {
+        try {
+            val socketMessage = Json.decodeFromString<SocketMessage>(text)
+
+            when (socketMessage.type) {
+                MessageType.REGISTER_USER, MessageType.REGISTER_ERROR -> {
+                    onRegisterResponse?.invoke(socketMessage.content)
+                }
+                MessageType.LOGIN_USER, MessageType.LOGIN_ERROR -> {
+                    onLoginResponse?.invoke(socketMessage.content)
+                }
+                MessageType.PASSWORD_RESET, MessageType.PASSWORD_RESET_ERROR -> {
+                    onPwResetResponse?.invoke(socketMessage.content)
+                }
+                MessageType.SHIFTS_DATA -> {
+                    onShiftsDataReceived?.invoke(socketMessage.content)
+                }
+                else -> {
+                    Log.w("WebSocketVM", "Unhandled type: ${socketMessage.type}")
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("WebSocketVM", "Failed to handle incoming: $e")
+        }
     }
 }

@@ -16,45 +16,64 @@ import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.model.Role
+import com.example.shiftplanningapp.ui.components.LoadingOverlay
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
-    var expanded by remember { mutableStateOf(false) }
-    var selectedRole by remember { mutableStateOf(Role.USER) }
+fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController) {
+    val authVM = vmManager.authVM
     val context = LocalContext.current
+
+    val isRegistering by authVM.isRegistering.collectAsState()
+    val registerResult by authVM.registerResult.collectAsState()
+
+    //pure UI state only needed in this one screen
+    var expanded by remember { mutableStateOf(false) }
+
+
+
+    // React to server response
+    LaunchedEffect(registerResult) {
+
+        registerResult?.let { message ->
+
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+
+            if (message.contains("success", ignoreCase = true)) {
+                navController.navigate(NavRoutes.Login)
+            }
+            //reset state after handling
+            authVM.clearRegisterState()
+        }
+    }
+
 
     Column(
         Modifier.fillMaxSize().background(Color.White),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
-        // TopBar with back arrow
         TopBar(showBack = true, title = "Register", onBack = { navController.navigate(NavRoutes.Login) })
 
         Spacer(Modifier.height(30.dp))
 
         Column(modifier = Modifier.padding(32.dp)) {
-            AppTextField(value = username, onValueChange = { username = it }, label = "Username")
+            AppTextField(value = authVM.registerUsername, onValueChange = { authVM.registerUsername = it }, label = "Username")
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = password, onValueChange = { password = it }, label = "Password", isPassword = true)
+            AppTextField(value = authVM.registerPassword, onValueChange = { authVM.registerPassword = it }, label = "Password", isPassword = true)
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = confirmPassword, onValueChange = { confirmPassword = it }, label = "Confirm Password", isPassword = true)
+            AppTextField(value = authVM.registerConfirmPassword, onValueChange = { authVM.registerConfirmPassword = it }, label = "Confirm Password", isPassword = true)
             Spacer(Modifier.height(16.dp))
 
             // Role dropdown
             RoleDropdown(
-                selectedRole = selectedRole,
+                selectedRole = authVM.registerSelectedRole,
                 expanded = expanded,
                 onClick = { expanded = true },
                 onDismiss = { expanded = false },
-                onSelect = { selectedRole = it; expanded = false }
+                onSelect = { authVM.registerSelectedRole = it; expanded = false }
             )
 
             Spacer(Modifier.height(30.dp))
@@ -63,32 +82,31 @@ fun RegisterScreen(mainVM: MainViewModel, navController: NavHostController) {
             Button(
                 onClick = {
                     // 1. Check if passwords match
-                    if (password != confirmPassword) {
+                    if (authVM.registerPassword != authVM.registerConfirmPassword) {
                         Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
                     }
                     // 2. Check if fields are empty
-                    else if (username.isBlank() || password.isBlank()) {
+                    else if (authVM.registerUsername.isBlank() || authVM.registerPassword.isBlank()) {
                         Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
                     }
-                    // 3. Attempt Registration
+                    // 3. changed existence check into server, render server response
                     else {
-                        val success = mainVM.register(username, password, selectedRole)
+                        vmManager.authVM.broadcastRegister(authVM.registerUsername,authVM.registerPassword,authVM.registerSelectedRole)
 
-                        if (success) {
-                            Toast.makeText(context, "Account created successfully", Toast.LENGTH_SHORT).show()
-                            navController.navigate(NavRoutes.Login)
-                        } else {
-                            // Handle duplicate user
-                            Toast.makeText(context, "Username already exists in the database", Toast.LENGTH_SHORT).show()
-                        }
                     }
                 },
+                enabled = !isRegistering,
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Confirm")
             }
         }
+            LoadingOverlay(
+                isVisible = isRegistering,
+                message = if (registerResult != null) registerResult!! else "Waiting for server response..."
+            )
+
     }
 }
 

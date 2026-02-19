@@ -11,10 +11,10 @@ import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.ui.components.LoginCard
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.ui.components.appLogo
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun LoginScreen(vm: MainViewModel, navController: NavHostController) {
+fun LoginScreen(vmManager: ViewModelManager, navController: NavHostController) {
 
     Column(
         Modifier.fillMaxSize().padding(16.dp).background(Color.White),
@@ -32,6 +32,6 @@ fun LoginScreen(vm: MainViewModel, navController: NavHostController) {
 
         Spacer(Modifier.height(40.dp))
 
-        LoginCard(vm, navController)
+        LoginCard(vmManager, navController)
     }
 }

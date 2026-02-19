@@ -17,11 +17,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
-import com.example.shiftplanningapp.viewmodel.MainViewModel
 import com.example.shiftplanningapp.model.Role
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun BottomIconRow(vm: MainViewModel,navController: NavHostController) {
+fun BottomIconRow(vmManager: ViewModelManager, navController: NavHostController) {
     Box(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
         // Bottom Left - Calendar Button
         IconButton(
@@ -38,7 +38,7 @@ fun BottomIconRow(vm: MainViewModel,navController: NavHostController) {
         // Bottom Center - Shift Overview (User), Admin Dashboard (Admin) Button
         IconButton(
             onClick = {
-                if (vm.userRole == Role.ADMIN) {
+                if (vmManager.authVM.userRole == Role.ADMIN) {
                     navController.navigate(NavRoutes.AdminDashboard)
                 } else {
                     navController.navigate(NavRoutes.ShiftOverview)
@@ -50,7 +50,6 @@ fun BottomIconRow(vm: MainViewModel,navController: NavHostController) {
                 .background(Color.LightGray, RoundedCornerShape(8.dp))
                 .size(60.dp)
         ) {
-            // Change Icon based on role? (Optional, but "AssignmentTurnedIn" works for both)
             Icon(Icons.Default.AssignmentTurnedIn, contentDescription = "Overview")
         }
 

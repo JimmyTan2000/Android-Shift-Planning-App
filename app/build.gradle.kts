@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+
+    kotlin("plugin.serialization") version "1.9.0"
 }
 
 android {
@@ -76,5 +78,8 @@ dependencies {
 
     // OkHttp engine
     implementation("io.ktor:ktor-client-okhttp:2.3.7")
+
+    //kotlin serialization
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
 
 }

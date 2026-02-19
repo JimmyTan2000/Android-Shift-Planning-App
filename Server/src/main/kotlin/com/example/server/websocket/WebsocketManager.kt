@@ -1,4 +1,4 @@
-package com.example.server
+package com.example.server.websocket
 
 import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.websocket.*
@@ -6,8 +6,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * Singleton object to manage all active WebSocket sessions.
- * Provides thread-safe broadcasting to all connected clients.
+ * Store sessions, braodcasts msgs, remove disconnected clients etc.
  */
 object WebSocketManager {
 

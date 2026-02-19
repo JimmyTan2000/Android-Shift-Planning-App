@@ -14,17 +14,17 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.TopBar
-import com.example.shiftplanningapp.viewmodel.MainViewModel
+import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
-fun ProfileScreen(vm: MainViewModel, navController: NavHostController) {
-    val user = vm.loggedInUser
+fun ProfileScreen(vmManager: ViewModelManager, navController: NavHostController) {
+    val user = vmManager.authVM.loggedInUser
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
         // Top Bar
         TopBar(
             showBack = true,
-            title = "Shift Planner",
+            title = "Profile",
             onBack = { navController.navigate(NavRoutes.Home) }
         )
 

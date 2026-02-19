@@ -6,41 +6,41 @@ import org.jetbrains.exposed.sql.transactions.transaction
 
 class UserDao {
 
+
     fun insertUser(user: User): Int {
         return transaction {
-            Users.insert {
+            UsersTable.insert {
                 it[name] = user.name
                 it[password] = user.password
-                it[email] = user.email
-            } get Users.id
-        }
-    }
-
-    fun getUserByEmail(email: String): User? {
-        return transaction {
-            Users.select { Users.email eq email }
-                .map { row ->
-                    User(
-                        id = row[Users.id],
-                        name = row[Users.name],
-                        password = row[Users.password],
-                        email = row[Users.email]
-                    )
-                }
-                .singleOrNull()
+                it[role] = user.role
+            } get UsersTable.id
         }
     }
 
     fun getAllUsers(): List<User> {
         return transaction {
-            Users.selectAll().map { row ->
+            UsersTable.selectAll().map { row ->
                 User(
-                    id = row[Users.id],
-                    name = row[Users.name],
-                    password = row[Users.password],
-                    email = row[Users.email]
+                    id = row[UsersTable.id],
+                    name = row[UsersTable.name],
+                    password = row[UsersTable.password],
+                    role = row[UsersTable.role]
                 )
             }
         }
     }
+
+    fun changePassword(username: String, newPassword: String): Boolean {
+        return transaction {
+            val updatedRows = UsersTable.update(
+                { UsersTable.name eq username }
+            ) {
+                it[password] = newPassword
+            }
+
+            updatedRows > 0
+        }
+    }
+
+
 }
