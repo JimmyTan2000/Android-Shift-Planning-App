@@ -30,4 +30,17 @@ class UserDao {
         }
     }
 
+    fun changePassword(username: String, newPassword: String): Boolean {
+        return transaction {
+            val updatedRows = Users.update(
+                { Users.name eq username }
+            ) {
+                it[password] = newPassword
+            }
+
+            updatedRows > 0
+        }
+    }
+
+
 }

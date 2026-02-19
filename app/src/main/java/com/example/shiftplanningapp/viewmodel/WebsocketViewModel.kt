@@ -34,6 +34,7 @@ class WebSocketViewModel : ViewModel() {
 
     var onRegisterResponse: ((String) -> Unit)? = null  // set by AuthVM
     var onLoginResponse: ((String) -> Unit)? = null  // set by AuthVM
+    var onPwResetResponse: ((String) -> Unit)? = null
     // Connect to WebSocket
     fun connect() {
         if (session != null) return  // already connected
@@ -133,6 +134,15 @@ class WebSocketViewModel : ViewModel() {
                     onLoginResponse?.invoke(socketMessage.content)
                     Log.d("WebSocketVM", "Handled LOGIN_ERROR: ${socketMessage.content}")
                 }
+
+                MessageType.PASSWORD_RESET -> {
+                    onPwResetResponse?.invoke(socketMessage.content)
+                }
+
+                MessageType.PASSWORD_RESET_ERROR -> {
+                    onPwResetResponse?.invoke(socketMessage.content)
+                }
+
 
                 else -> {
                     Log.w("WebSocketVM", "Unhandled type: ${socketMessage.type}")

@@ -8,6 +8,9 @@ enum class MessageType {
     REGISTER_ERROR,
     LOGIN_USER,
     LOGIN_ERROR,
+
+    PASSWORD_RESET,
+    PASSWORD_RESET_ERROR,
     ERROR
 }
 

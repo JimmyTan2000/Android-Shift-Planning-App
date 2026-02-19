@@ -17,6 +17,8 @@ enum class MessageType{
     REGISTER_ERROR,
     LOGIN_USER,
     LOGIN_ERROR,
+    PASSWORD_RESET,
+    PASSWORD_RESET_ERROR,
     ERROR
 }
 
@@ -46,9 +48,10 @@ object MessageHandler {
 
 
                 when (msg.type) {
-                    //only handle these 2 types
+                    //only handle these types
                     MessageType.REGISTER_USER -> handleRegister(session, msg.content)
                     MessageType.LOGIN_USER -> handleLogin(session,msg.content)
+                    MessageType.PASSWORD_RESET -> handlePasswordReset(session, msg.content)
 
                     else -> {
                         println("Server received unsupported type: ${msg.type}")
@@ -142,6 +145,43 @@ object MessageHandler {
         )
         println("MsgHandler: Login successful for ${user.name}")
     }
+
+    private suspend fun handlePasswordReset(
+        session: DefaultWebSocketServerSession,
+        content: String
+    ) {
+
+        println("MsgHandler: Handling PASSWORD_RESET: $content")
+
+        try {
+
+            val parts = content.split(";").associate {
+                val (key, value) = it.split("=", limit = 2)
+                key to value
+            }
+
+            val username = parts["username"] ?: ""
+            val newPassword = parts["password"] ?: ""
+
+            val dao = UserDao()
+            val success = dao.changePassword(username, newPassword)
+
+            if (!success) {
+                sendResponse(session, MessageType.PASSWORD_RESET_ERROR, "User not found")
+                return
+            }
+
+            sendResponse(session, MessageType.PASSWORD_RESET, "Password updated successfully")
+
+            println("MsgHandler: Password reset successful for $username")
+
+        } catch (e: Exception) {
+            println("Password reset failed: $e")
+            sendResponse(session, MessageType.PASSWORD_RESET_ERROR, "Password reset failed")
+        }
+    }
+
+
 
     private suspend fun sendResponse(
         session: DefaultWebSocketServerSession,

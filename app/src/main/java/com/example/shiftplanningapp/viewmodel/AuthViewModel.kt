@@ -61,6 +61,14 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     private val _registerResult = MutableStateFlow<String?>(null)
     val registerResult: StateFlow<String?> = _registerResult
 
+// ============================= PW RESET===============================
+    var pwResetUsername by mutableStateOf("")
+    var pwResetNewPassword by mutableStateOf("")
+    var pwResetRepeatPassword by mutableStateOf("")
+
+    private val _pwResetResult = MutableStateFlow<String?>(null)
+    val pwResetResult: StateFlow<String?> = _pwResetResult
+
 
     //called after constructor
     init {
@@ -71,6 +79,10 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
 
         webSocketViewModel.onLoginResponse = { message ->
             onLoginResponse(message)
+        }
+
+        webSocketViewModel.onPwResetResponse = { message ->
+            onPwResetResponse(message)
         }
     }
 
@@ -95,10 +107,6 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
     }
 
     // ========================== AUTH METHODS ==========================
-
-    fun resetPassword(username: String, newPass: String): Boolean {
-        return UserRepository.updatePassword(username, newPass)
-    }
 
     fun broadcastRegister(username: String, pass: String, role: Role) {
         _isRegistering.value = true
@@ -173,5 +181,29 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
         loginPassword = ""
         _loginResult.value = null
     }
+
+    fun broadcastPasswordReset() {
+
+        _pwResetResult.value = null
+
+        val socketMessage = SocketMessage(
+            type = MessageType.PASSWORD_RESET,
+            content = "username=$pwResetUsername;password=$pwResetNewPassword"
+        )
+
+        webSocketViewModel.sendMessage(socketMessage)
+    }
+
+    fun onPwResetResponse(message: String) {
+        _pwResetResult.value = message
+    }
+
+    fun clearPwResetState(){
+        pwResetUsername=""
+        pwResetNewPassword=""
+        pwResetRepeatPassword=""
+        _pwResetResult.value=null
+    }
+
 
 }
