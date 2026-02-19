@@ -6,13 +6,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.shiftplanningapp.data.UserRepository
 import com.example.shiftplanningapp.model.Role
 import com.example.shiftplanningapp.model.SocketMessage
 import com.example.shiftplanningapp.model.MessageType
 import com.example.shiftplanningapp.model.User
-import com.example.shiftplanningapp.network.CURRENT_HOST
-import com.example.shiftplanningapp.network.Client
 import io.ktor.client.plugins.websocket.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.Dispatchers
