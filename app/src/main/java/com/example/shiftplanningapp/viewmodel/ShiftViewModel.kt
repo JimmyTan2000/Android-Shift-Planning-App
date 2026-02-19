@@ -4,16 +4,33 @@ import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import com.example.shiftplanningapp.data.ShiftRepository
 import com.example.shiftplanningapp.model.*
+import org.threeten.bp.YearMonth
+
+
 
 class ShiftViewModel : ViewModel() {
+
 
     val calendarDays = ShiftRepository.calendarDays
     var currentWeekOffset by mutableStateOf(0)
 
+    var currentMonth by mutableStateOf(YearMonth.now())
+        private set
+
+    fun prevMonth() {
+        currentMonth = currentMonth.minusMonths(1)
+    }
+
+    fun nextMonth() {
+        currentMonth = currentMonth.plusMonths(1)
+    }
+
     private val _pendingRequests = mutableStateListOf<PendingRequest>()
     val pendingRequests: List<PendingRequest> get() = _pendingRequests
 
-    init { refreshPendingRequests() }
+    init {
+        refreshPendingRequests()
+    }
 
     fun getShifts(dayIndex: Int, slot: TimeSlot): List<ShiftEntry> =
         calendarDays[dayIndex].shifts[currentWeekOffset]?.get(slot) ?: emptyList()

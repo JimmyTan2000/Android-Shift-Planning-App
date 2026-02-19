@@ -14,7 +14,8 @@ import org.threeten.bp.YearMonth
 
 @Composable
 fun ShiftOverviewScreen(vmManager: ViewModelManager, navController: NavHostController) {
-    var currentMonth by remember { mutableStateOf(YearMonth.now()) }
+    val shiftVM = vmManager.shiftVM
+    val currentMonth = shiftVM.currentMonth
 
     Column(Modifier.fillMaxSize()) {
 
@@ -22,8 +23,8 @@ fun ShiftOverviewScreen(vmManager: ViewModelManager, navController: NavHostContr
 
         MonthSelector(
             month = currentMonth,
-            onPrev = { currentMonth = currentMonth.minusMonths(1) },
-            onNext = { currentMonth = currentMonth.plusMonths(1) }
+            onPrev = { shiftVM.prevMonth() },
+            onNext = { shiftVM.nextMonth() }
         )
 
         CalendarGrid(
