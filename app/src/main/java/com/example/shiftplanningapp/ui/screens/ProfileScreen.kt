@@ -24,7 +24,7 @@ fun ProfileScreen(vmManager: ViewModelManager, navController: NavHostController)
         // Top Bar
         TopBar(
             showBack = true,
-            title = "Shift Planner",
+            title = "Profile",
             onBack = { navController.navigate(NavRoutes.Home) }
         )
 

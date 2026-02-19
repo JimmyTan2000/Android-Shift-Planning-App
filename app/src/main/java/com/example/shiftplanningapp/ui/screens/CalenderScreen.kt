@@ -35,17 +35,14 @@ import java.util.Locale
 @Composable
 fun CalendarScreen(vmManager: ViewModelManager, navController: NavHostController) {
 
-    // Fixed: Switched to LocalDate so we don't get negative days anymore
-    // Anchoring to Monday since we only show the 5-day view
-    val initialMonday = remember { LocalDate.now().with(DayOfWeek.MONDAY) }
-    var currentMonday by remember { mutableStateOf(initialMonday) }
+    val shiftVM = vmManager.shiftVM
+    val currentMonday by shiftVM::currentWeekStart
+    val selectedDayIndex by shiftVM::selectedDayIndex
 
-    // 0 = Monday, 4 = Friday
-    var selectedDayIndex by remember { mutableIntStateOf(0) }
 
     // Syncing the date back to VM's int offset so the data loading logic still works
     LaunchedEffect(currentMonday) {
-        val weeksBetween = ChronoUnit.WEEKS.between(initialMonday, currentMonday).toInt()
+        val weeksBetween = ChronoUnit.WEEKS.between(shiftVM.currentWeekStart, currentMonday).toInt()
         vmManager.shiftVM.currentWeekOffset = weeksBetween
     }
 
@@ -64,8 +61,8 @@ fun CalendarScreen(vmManager: ViewModelManager, navController: NavHostController
         // Reusing the selector from ShiftOverview, clicking arrows moves by 1 week now
         MonthSelector(
             month = YearMonth.from(currentMonday),
-            onPrev = { currentMonday = currentMonday.minusWeeks(1) },
-            onNext = { currentMonday = currentMonday.plusWeeks(1) }
+            onPrev = { shiftVM.prevWeek() },
+            onNext = { shiftVM.nextWeek()}
         )
 
         Spacer(Modifier.height(8.dp))
@@ -84,7 +81,7 @@ fun CalendarScreen(vmManager: ViewModelManager, navController: NavHostController
 
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.clickable { selectedDayIndex = i }
+                    modifier = Modifier.clickable { shiftVM.selectDay(i)}
                 ) {
                     Text(
                         text = dayName.first().toString(),
