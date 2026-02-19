@@ -13,18 +13,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.example.shiftplanningapp.model.MessageType
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.AppTextField
 import com.example.shiftplanningapp.ui.components.TopBar
 import com.example.shiftplanningapp.model.Role
-import com.example.shiftplanningapp.model.SocketMessage
 import com.example.shiftplanningapp.ui.components.LoadingOverlay
 import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
-
-//TODO:after server-db connection is stable, rework self-maintained states with vm, and rework button check logic with server
-//ideally: VM stores current username,password etc. Server holds the remote one
 @Composable
 fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController) {
     val authVM = vmManager.authVM
@@ -58,8 +53,6 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
         Modifier.fillMaxSize().background(Color.White),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
-        // TopBar with back arrow
         TopBar(showBack = true, title = "Register", onBack = { navController.navigate(NavRoutes.Login) })
 
         Spacer(Modifier.height(30.dp))
@@ -108,17 +101,11 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
             ) {
                 Text("Confirm")
             }
-
-
-
-
         }
-
             LoadingOverlay(
                 isVisible = isRegistering,
                 message = if (registerResult != null) registerResult!! else "Waiting for server response..."
             )
-
 
     }
 }

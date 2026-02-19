@@ -29,7 +29,7 @@ fun ShiftOverviewScreen(vmManager: ViewModelManager, navController: NavHostContr
 
         CalendarGrid(
             month = currentMonth,
-            vmManager = vmManager, // [NEW] Pass the ViewModel here
+            vmManager = vmManager,
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 8.dp)

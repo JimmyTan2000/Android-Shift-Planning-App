@@ -147,7 +147,6 @@ fun ShiftCard(dateNum: String, dayName: String, shiftTitle: String, timeRange: S
                         Text("Pending...", color = Color.Gray, fontStyle = FontStyle.Italic)
                     } else {
                         OutlinedButton(
-                            // FIXED TODO() HERE
                             onClick = { vmManager.shiftVM.applyShift(dayIndex, slot, username = vmManager.authVM.loggedInUser) },
                             shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, Color.Black),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp), modifier = Modifier.height(36.dp)

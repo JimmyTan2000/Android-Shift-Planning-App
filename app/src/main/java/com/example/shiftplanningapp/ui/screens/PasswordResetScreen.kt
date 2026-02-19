@@ -39,8 +39,6 @@ fun PasswordResetScreen(vmManager: ViewModelManager, navController: NavHostContr
     }
 
     Column(Modifier.fillMaxSize().background(Color.White), horizontalAlignment = Alignment.CenterHorizontally) {
-
-        // CHANGED: Replaced manual header with TopBar to support the Back button
         TopBar(
             showBack = true,
             title = "Password Reset",
@@ -78,7 +76,7 @@ fun PasswordResetScreen(vmManager: ViewModelManager, navController: NavHostContr
 
             Button(
                 onClick = {
-                    //local checks empty fields, pw mactch re-pw
+                    //local checks empty fields, pw match re-pw
                     if (authVM.pwResetUsername.isBlank() ||
                         authVM.pwResetNewPassword.isBlank() ||
                         authVM.pwResetRepeatPassword.isBlank()) {
