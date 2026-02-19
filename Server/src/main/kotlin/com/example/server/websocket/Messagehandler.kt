@@ -46,13 +46,13 @@ object MessageHandler {
 
 
                 when (msg.type) {
+                    //only handle these 2 types
                     MessageType.REGISTER_USER -> handleRegister(session, msg.content)
                     MessageType.LOGIN_USER -> handleLogin(session,msg.content)
 
-                    //these are types for server to send, not to handle
-                    MessageType.REGISTER_ERROR -> TODO()
-                    MessageType.LOGIN_ERROR -> TODO()
-                    MessageType.ERROR -> TODO()
+                    else -> {
+                        println("Server received unsupported type: ${msg.type}")
+                    }
                 }
 
             } catch (e: SerializationException) {
@@ -133,7 +133,7 @@ object MessageHandler {
         }
 
         val responseContent =
-            "Login successful: username=${user.name};role=${user.role}"
+            "username=${user.name};role=${user.role}"
 
         sendResponse(
             session,

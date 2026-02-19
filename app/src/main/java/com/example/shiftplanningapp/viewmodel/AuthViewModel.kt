@@ -162,6 +162,7 @@ class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewMo
                 password = "",
                 role = role
             )
+            Log.d("AuthVM", "CurrentUser stored as: $currentUser, username:$username, role:$role")
         }
 
         _loginResult.value = message

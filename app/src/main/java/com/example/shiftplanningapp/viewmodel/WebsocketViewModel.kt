@@ -134,9 +134,8 @@ class WebSocketViewModel : ViewModel() {
                     Log.d("WebSocketVM", "Handled LOGIN_ERROR: ${socketMessage.content}")
                 }
 
-                //don't need to do anything
-                MessageType.ERROR -> {
-                    Log.d("WebSocketVM", "Received msg from type ERROR: ${socketMessage.content}")
+                else -> {
+                    Log.w("WebSocketVM", "Unhandled type: ${socketMessage.type}")
                 }
             }
 
