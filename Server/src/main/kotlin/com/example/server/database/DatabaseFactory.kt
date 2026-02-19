@@ -16,7 +16,7 @@ object DatabaseFactory {
 
         // Create tables
         transaction {
-            SchemaUtils.create(Users)
+            SchemaUtils.create(UsersTable)
         }
 
         println("Database connected and Users table created")

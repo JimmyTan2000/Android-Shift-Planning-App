@@ -9,22 +9,22 @@ class UserDao {
 
     fun insertUser(user: User): Int {
         return transaction {
-            Users.insert {
+            UsersTable.insert {
                 it[name] = user.name
                 it[password] = user.password
                 it[role] = user.role
-            } get Users.id
+            } get UsersTable.id
         }
     }
 
     fun getAllUsers(): List<User> {
         return transaction {
-            Users.selectAll().map { row ->
+            UsersTable.selectAll().map { row ->
                 User(
-                    id = row[Users.id],
-                    name = row[Users.name],
-                    password = row[Users.password],
-                    role = row[Users.role]
+                    id = row[UsersTable.id],
+                    name = row[UsersTable.name],
+                    password = row[UsersTable.password],
+                    role = row[UsersTable.role]
                 )
             }
         }
@@ -32,8 +32,8 @@ class UserDao {
 
     fun changePassword(username: String, newPassword: String): Boolean {
         return transaction {
-            val updatedRows = Users.update(
-                { Users.name eq username }
+            val updatedRows = UsersTable.update(
+                { UsersTable.name eq username }
             ) {
                 it[password] = newPassword
             }

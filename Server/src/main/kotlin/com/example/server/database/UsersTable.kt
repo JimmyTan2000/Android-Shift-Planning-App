@@ -4,7 +4,7 @@ import org.jetbrains.exposed.sql.Table
 import com.example.server.model.Role
 
 //exposed table
-object Users : Table() {
+object UsersTable : Table() {
     val id = integer("id").autoIncrement()
     val name = varchar("name", 50)
     val password = varchar("password", 100)
