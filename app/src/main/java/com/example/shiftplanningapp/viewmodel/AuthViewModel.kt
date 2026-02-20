@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
  * Handles authentication-related logic: register, login, reset password,
  * and WebSocket communication for auth messages.
  */
-class AuthViewModel(private val webSocketViewModel: WebSocketViewModel) : ViewModel() {
+class AuthViewModel( val webSocketViewModel: WebSocketViewModel) : ViewModel() {
 
     // ========================== LOGIN STATES ==========================
     var currentUser by mutableStateOf<User?>(null)

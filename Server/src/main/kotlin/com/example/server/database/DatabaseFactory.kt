@@ -7,15 +7,15 @@ import org.jetbrains.exposed.sql.transactions.transaction
 object DatabaseFactory {
     fun init() {
         Database.connect(
-            url = "jdbc:postgresql://100.86.55.122/postgres",
+            url = "jdbc:postgresql://100.86.55.122/shiftplanning-db",
             driver = "org.postgresql.Driver",
-            user = "postgres",
-            password = "shiftplanner3321"
+            user = "app_user",
+            password = "app_password"
         )
 
-        transaction {
-            SchemaUtils.create(UsersTable, ShiftsTable)
-        }
+        //transaction {
+          //  SchemaUtils.create(UsersTable, ShiftsTable)
+        //}
 
         println("Database connected and tables created")
     }

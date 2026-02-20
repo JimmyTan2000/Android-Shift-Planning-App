@@ -10,8 +10,8 @@ import kotlinx.serialization.json.Json
 import org.threeten.bp.temporal.ChronoUnit
 
 class ShiftViewModel(
-    private val webSocketVM: WebSocketViewModel,
-    private val authVM: AuthViewModel
+    val webSocketVM: WebSocketViewModel,
+    val authVM: AuthViewModel
 ) : ViewModel() {
 
     val calendarDays = listOf(
