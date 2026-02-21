@@ -53,3 +53,4 @@ local.properties
 /out/production/project-shiftplanningapp/src/main/resources/shifts.json
 /out/production/project-shiftplanningapp/src/main/res/values/strings.xml
 /out/production/project-shiftplanningapp/src/main/res/values/themes.xml
+.kotlin/
