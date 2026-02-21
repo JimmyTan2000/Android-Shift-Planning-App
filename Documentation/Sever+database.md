@@ -1,8 +1,6 @@
 ## Server, database,network
-
-### Motivation
-It didn't occur to us as we brainstorm the project idea, but as we develop we came to realize that client-client interactions would be important feature in our
-shift planning usecase. The first solution that came to our mind is to implement a server-client architecure, while using a database to ensure data persistency across different users.The choice of server is Ktor as introduced in the lecture
+As we develop we came to realize that client-client interactions would be important feature in our
+shift planning usecase. The first solution that came to our mind is to implement a server-client architecure, while using a database to ensure data persistency across users.The choice of server is Ktor as introduced in the lecture
 , and the choice of Exposed+PostgreSQL comes from [this ktor documentation](https://ktor.io/docs/server-integrate-database.html)
 
 
@@ -37,6 +35,37 @@ replace "100.67.246.7/postgres" in `url`, `user` and `password` with your own in
 
 
 ## Database as remote data storage
-Additionally, 
+Additionally we want to show that on pgAdmin4 we can view the data stored in our app. Under Schemas-tables from our database we can view the two tables we created: shifts and users. 
+With SQL queries we can insert/alter/delete from these tables, ![SQLTables.png](Images/SQLTables.png)
+which is the same effect as calling our Dao methods from `database` package of `Server` module
 
 
+## Websocket 
+In comparison to the traditional Rest API, websocket has the advantage of a **persistent** client-server connection, where the server can also push notification to the client. 
+ I.e. it enables live-update for the clients, which is perfect for our usecase
+
+```mermaid
+sequenceDiagram
+    participant UI as Compose UI
+    participant VM as ViewModel
+    participant WS as WebSocketClient
+    participant Server as Ktor Server
+    participant DB as Database
+
+    UI->>VM: User interaction (e.g. Register / Apply Shift)
+    VM->>WS: Create SocketMessage\nsendMsg()
+    WS->>Server: WebSocket frame (JSON)
+
+    Server->>Server: handleIncomingMessage()\nDispatch by MessageType
+    Server->>DB: Execute business logic\n(DB operations)
+    DB-->>Server: Result
+
+    Server->>WS: session.send(response)
+    WS->>WS: Receive frame\nDecode JSON
+    WS->>VM: Emit via Flow (_incomingMessages)
+
+    VM->>VM: Update UI state
+    VM->>UI: State change observed
+
+    UI->>UI: LaunchedEffect reacts\n(Toast / Navigation / UI update)
+```
