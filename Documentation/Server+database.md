@@ -17,8 +17,8 @@ shift planning usecase. To support this, we implemented a client-server architec
 - c) Fill in the fields: a name (TestServer)
     - hostname (localhost), port (5432)
     - maintenance database (postgres)
-    - Username (postgres), password (stored in step 1b)) and connect
-  ![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
+    - Username (postgres), password (stored in step 1b)) and connect <br>
+      ![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
 
 3. With this server active, you can replace our database credentials in our `DatabaseFactory.kt` in server module with your own credentials
 
