@@ -10,6 +10,7 @@ import com.example.shiftplanningapp.model.Role
 import com.example.shiftplanningapp.model.SocketMessage
 import com.example.shiftplanningapp.model.MessageType
 import com.example.shiftplanningapp.model.User
+import com.example.shiftplanningapp.network.WebSocketViewModel
 import io.ktor.client.plugins.websocket.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.Dispatchers

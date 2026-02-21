@@ -6,16 +6,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.shiftplanningapp.navigation.AppNavGraph
-import com.example.shiftplanningapp.viewmodel.WebSocketViewModel
 import com.jakewharton.threetenabp.AndroidThreeTen
-import androidx.compose.material3.Text
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import android.util.Log
 import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 class MainActivity : ComponentActivity() {

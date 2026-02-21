@@ -1,14 +1,12 @@
-package com.example.shiftplanningapp.viewmodel
+package com.example.shiftplanningapp.network
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.shiftplanningapp.model.MessageType
 import com.example.shiftplanningapp.model.SocketMessage
-import com.example.shiftplanningapp.network.CURRENT_HOST
-import com.example.shiftplanningapp.network.Client
 import io.ktor.client.plugins.websocket.*
-import io.ktor.client.request.*
+import io.ktor.http.HttpMethod
 import io.ktor.websocket.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +33,7 @@ class WebSocketViewModel : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 Client.httpClient.webSocket(
-                    method = io.ktor.http.HttpMethod.Get,
+                    method = HttpMethod.Get,
                     host = CURRENT_HOST,
                     port = 8080,
                     path = "/updates"

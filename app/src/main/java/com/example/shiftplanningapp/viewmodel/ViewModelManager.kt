@@ -1,5 +1,7 @@
 package com.example.shiftplanningapp.viewmodel
 
+import com.example.shiftplanningapp.network.WebSocketViewModel
+
 class ViewModelManager(
     val authVM: AuthViewModel,
     val shiftVM: ShiftViewModel,

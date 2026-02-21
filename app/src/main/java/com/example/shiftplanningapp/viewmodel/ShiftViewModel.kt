@@ -3,6 +3,7 @@ package com.example.shiftplanningapp.viewmodel
 import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import com.example.shiftplanningapp.model.*
+import com.example.shiftplanningapp.network.WebSocketViewModel
 import org.threeten.bp.YearMonth
 import org.threeten.bp.LocalDate
 import org.threeten.bp.DayOfWeek
