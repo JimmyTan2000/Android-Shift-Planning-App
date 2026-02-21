@@ -5,7 +5,9 @@ import com.example.shiftplanningapp.model.Shift
 import com.example.shiftplanningapp.model.SocketMessage
 import com.example.shiftplanningapp.network.WebSocketClient
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -18,8 +20,8 @@ class AppRepository(
     private val _shifts = MutableStateFlow<List<Shift>>(emptyList())
     val shifts: StateFlow<List<Shift>> = _shifts
 
-    private val _authResponses = MutableStateFlow<SocketMessage?>(null)
-    val authResponses: StateFlow<SocketMessage?> = _authResponses
+    private val _authResponses = MutableSharedFlow<SocketMessage>()
+    val authResponses: SharedFlow<SocketMessage> = _authResponses
 
     init {
         // Listen to raw messages and route them
@@ -35,7 +37,7 @@ class AppRepository(
                     MessageType.REGISTER_USER, MessageType.REGISTER_ERROR,
                     MessageType.LOGIN_USER, MessageType.LOGIN_ERROR,
                     MessageType.PASSWORD_RESET, MessageType.PASSWORD_RESET_ERROR -> {
-                        _authResponses.value = msg
+                        _authResponses.emit(msg)
                     }
                     else -> {}
                 }
