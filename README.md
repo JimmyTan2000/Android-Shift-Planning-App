@@ -14,17 +14,17 @@ We also used **PostgreSQL** as our remote database to store login credentials an
 
 Some notes:
 
-1.It is possible to connect multiple clients to the server by running the app (step3) 
+1. It is possible to connect multiple clients to the server by running the app (step3) 
 on multiple devices.
 - For this you need to know the ip of the machine running the ktor-server.
 - Overwrite `const val CURRENT_HOST =` with your own ip address in **NetworkConfig.kt** under `network` package from `app` module
 - First start the server then the client (from any device over the same network), with the server logs and app's logcat you can verify whether the connection is successful
 
-2.To test our app on localhost:
+2. To test our app on localhost:
 - Overwrite `const val CURRENT_HOST =` with `EMULATOR_HOST` in **NetworkConfig.kt** under `network` package from `app` module
 - Start the server, then an emulator on the same device. Other devices cannot be connected.
 
-3.It is also possible to configure your own database server
+3. It is also possible to configure your own database server
 
 
 ## Our MVP (Minimum Viable Product)
