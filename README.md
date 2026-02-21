@@ -8,7 +8,7 @@ We also used **PostgreSQL** as our remote database to store login credentials an
 
 ---
 ## How to Run
-1. You need a PostgreSQL database connection for the project to run. You can join our Tailscale network ([tailnet](https://tailscale.com/docs/concepts/tailnet)) to access our database server, or set up your own PostgreSQL server (See [how to run PostgreSQL server](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Server%2Bdatabase.md)).
+1. You need a PostgreSQL database connection for the project to run. You can join our Tailscale network ([tailnet](https://tailscale.com/docs/concepts/tailnet)) to access our database server, or set up your own PostgreSQL server (see [how to run PostgreSQL server](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Server%2Bdatabase.md)).
 
 2. Once the DB connection works, start the ktor server in the terminal with `./gradlew :Server:run`.
 
