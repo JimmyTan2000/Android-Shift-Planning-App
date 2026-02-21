@@ -19,9 +19,12 @@ We also used **PostgreSQL** as our remote database to store login credentials an
 
 
 ## Our MVP (Minimum Viable Product)
+Currently we don't have a host machine that can continuously run the database-server non-stop, and in case the db-server is not active, our app's authentification will fail (hang),
+because the server checks the authentification credentials stored in our db which is not available. 
+
 For our project to be tested without depending on an active database server, we have an off-line version of
-the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db). To showcase the core features we want
-to do.
+the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db). It showcases the core features we want
+to do, in a slightly different implementation logic.
 
 ## Project Architecture
  On a high level our project works like this: 
@@ -51,7 +54,7 @@ to do.
     Exposed <-->|"JDBC (SQL Queries / Results)"| Postgres
  ```
 and it could be split into two modules:
-### App module 
+### App module (app/src/main/java/com/example/shiftplanningapp/)
 This is our android application, as described in our [MVP branch](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db/README.md)  
 - `ui.screens`: Contains the full-page Jetpack Compose screens.
   - `AdminDashboardScreen.kt`: For admins to view and approve/reject pending shift requests.
@@ -106,20 +109,34 @@ Our server is built with ktor and acts as a lightweight backend that facilitates
 
 - Root (`Application.kt`): The backend entry point that initializes the database and spins up the Ktor Netty server on port 8080.
 
-## Dependencies and Third-Party Libraries: 
-- **JDK**: 21
+## Third-Party Library Used: 
 - `ThreeTenABP`(by Jake Wharton):
-  - Backport of java.time API for Android devices below API 26.
+  - In the client app, `org.threeten.bp.*` and `com.jakewharton.threetenabp.*` are imported in `MainActivity.kt`, `CalendarGrid.kt`, `ShiftViewModel.kt`, and `MonthSelector.kt`.
+  - It is initialized via `AndroidThreeTen.init(this)` in `MainActivity`.
   - Used heavily to calculate date offsets like `LocalDate.now().with(DayOfWeek.MONDAY)`.
 
-- `PostgreSQL JDBC Driver`:
+- `PostgreSQL JDBC Driver` (by PostgreSQL Global Development Group):
   - It is used when `driver = "org.postgresql.Driver"` is defined inside the `Database.connect` function within the file `DatabaseFactory.kt`.
 
-- `Ktor 2.3.7`: Remote server framework for handling HTTP and WebSocket connections
-- `OkHttp`: HTTP client engine used on the client side
-- `Kotlinx Serialization 1.6.0`: JSON encoding/decoding for WebSocket messages
-- `Exposed ORM 0.43.0`: Kotlin SQL framework for database queries and entity modeling
-- `Kotlin Coroutines 1.7.3`: Concurrency handling in client-server network
-- `Logback 1.4.14`: Structured logging for Ktor server
+- `Ktor`:
+  - A Kotlin-native framework used for building both the backend and the client network layer.
+  - On the server, it runs on the Netty engine to host our WebSocket endpoint (/updates). On the Android client, it uses the OkHttp engine to establish and maintain the bi-directional WebSocket connection.
 
+- `Kotlinx Serialization`:
+  - Provides JSON encoding and decoding capabilities.
+  - Used on both the server and client to safely parse `SocketMessage` data classes into JSON strings before transmitting them over the WebSocket, and decoding them back into Kotlin objects upon receipt.
 
+- `Kotlin Coroutines`:
+  - Handles asynchronous, non-blocking operations.
+  - Used extensively to manage network threading without freezing the UI. On the client, it powers the `MutableSharedFlow` and `StateFlow` streams that react to incoming WebSocket messages. On the server, it allows concurrent handling of multiple connected clients.
+
+- `JetBrains Exposed ORM`:
+  - A lightweight SQL framework that maps Kotlin objects to relational database tables.
+  - Used entirely on the server backend to define our database schemas (`UsersTable`, `ShiftsTable`) and execute SQL queries (`insert`, `update`, `delete`) using a type-safe Kotlin DSL instead of raw SQL strings.
+
+- `Logback`:
+  - A logging framework used by the Ktor server to provide structured logging of server events and network traffic.
+
+## External Dependencies
+- Jdk version 21
+- PostgreSQL 18
