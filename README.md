@@ -55,7 +55,7 @@ to do, in a slightly different implementation logic.
  ```
 and it could be split into two modules:
 ### App module (app/src/main/java/com/example/shiftplanningapp/)
-This is our android application, as described in our [MVP branch](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db/README.md)  
+This is our android application, as described in our [MVP branch](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db/README.md).
 - `ui.screens`: Contains the full-page Jetpack Compose screens.
   - `AdminDashboardScreen.kt`: For admins to view and approve/reject pending shift requests.
   - `CalendarScreen.kt`: The main shift planning view to select days and apply for shifts.
