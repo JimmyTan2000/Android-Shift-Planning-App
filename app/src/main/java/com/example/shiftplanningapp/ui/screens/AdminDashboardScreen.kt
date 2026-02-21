@@ -21,7 +21,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun AdminDashboardScreen(vmManager: ViewModelManager, navController: NavHostController) {
-    val requests = vmManager.shiftVM.pendingRequests
+    val requests by vmManager.shiftVM.pendingRequests.collectAsState()
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
         TopBar(showBack = false, title = "Pending Approvals")

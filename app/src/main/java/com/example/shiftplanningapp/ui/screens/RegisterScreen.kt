@@ -25,29 +25,40 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
     val authVM = vmManager.authVM
     val context = LocalContext.current
 
+    // Observe ViewModel State (Business/Server State)
     val isRegistering by authVM.isRegistering.collectAsState()
-    val registerResult by authVM.registerResult.collectAsState()
+    val serverMessage by authVM.serverMessage.collectAsState()
+    val uiError by authVM.uiError.collectAsState()
 
-    //pure UI state only needed in this one screen
+    // Local UI State (Dumb View State)
+    var username by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
+    var selectedRole by remember { mutableStateOf(Role.USER) }
     var expanded by remember { mutableStateOf(false) }
 
-
-
-    // React to server response
-    LaunchedEffect(registerResult) {
-
-        registerResult?.let { message ->
-
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-
-            if (message.contains("success", ignoreCase = true)) {
-                navController.navigate(NavRoutes.Login)
-            }
-            //reset state after handling
-            authVM.clearRegisterState()
+    // React to Local UI Errors (Validation failures from ViewModel)
+    LaunchedEffect(uiError) {
+        uiError?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            authVM.clearMessages()
         }
     }
 
+    // React to Server Responses
+    LaunchedEffect(serverMessage) {
+        serverMessage?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+
+            // Navigate if registration was successful
+            if (msg.contains("successfully", ignoreCase = true)) {
+                navController.navigate(NavRoutes.Login)
+            }
+
+            // Clear the state so it doesn't trigger again on recomposition
+            authVM.clearMessages()
+        }
+    }
 
     Column(
         Modifier.fillMaxSize().background(Color.White),
@@ -58,22 +69,22 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
         Spacer(Modifier.height(30.dp))
 
         Column(modifier = Modifier.padding(32.dp)) {
-            AppTextField(value = authVM.registerUsername, onValueChange = { authVM.registerUsername = it }, label = "Username")
+            AppTextField(value = username, onValueChange = { username = it }, label = "Username")
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = authVM.registerPassword, onValueChange = { authVM.registerPassword = it }, label = "Password", isPassword = true)
+            AppTextField(value = password, onValueChange = { password = it }, label = "Password", isPassword = true)
             Spacer(Modifier.height(8.dp))
 
-            AppTextField(value = authVM.registerConfirmPassword, onValueChange = { authVM.registerConfirmPassword = it }, label = "Confirm Password", isPassword = true)
+            AppTextField(value = confirmPassword, onValueChange = { confirmPassword = it }, label = "Confirm Password", isPassword = true)
             Spacer(Modifier.height(16.dp))
 
             // Role dropdown
             RoleDropdown(
-                selectedRole = authVM.registerSelectedRole,
+                selectedRole = selectedRole,
                 expanded = expanded,
                 onClick = { expanded = true },
                 onDismiss = { expanded = false },
-                onSelect = { authVM.registerSelectedRole = it; expanded = false }
+                onSelect = { selectedRole = it; expanded = false }
             )
 
             Spacer(Modifier.height(30.dp))
@@ -81,19 +92,8 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
             // Confirm button
             Button(
                 onClick = {
-                    // 1. Check if passwords match
-                    if (authVM.registerPassword != authVM.registerConfirmPassword) {
-                        Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
-                    }
-                    // 2. Check if fields are empty
-                    else if (authVM.registerUsername.isBlank() || authVM.registerPassword.isBlank()) {
-                        Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
-                    }
-                    // 3. changed existence check into server, render server response
-                    else {
-                        vmManager.authVM.broadcastRegister(authVM.registerUsername,authVM.registerPassword,authVM.registerSelectedRole)
-
-                    }
+                    // Send local state to the ViewModel
+                    authVM.attemptRegister(username, password, confirmPassword, selectedRole)
                 },
                 enabled = !isRegistering,
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
@@ -102,11 +102,11 @@ fun RegisterScreen(vmManager: ViewModelManager, navController: NavHostController
                 Text("Confirm")
             }
         }
-            LoadingOverlay(
-                isVisible = isRegistering,
-                message = if (registerResult != null) registerResult!! else "Waiting for server response..."
-            )
 
+        LoadingOverlay(
+            isVisible = isRegistering,
+            message = "Waiting for server response..."
+        )
     }
 }
 

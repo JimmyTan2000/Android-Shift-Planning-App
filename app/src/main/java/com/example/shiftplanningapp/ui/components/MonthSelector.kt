@@ -16,8 +16,6 @@ import org.threeten.bp.YearMonth
 import org.threeten.bp.format.TextStyle
 import java.util.Locale
 
-import java.util.*
-
 @Composable
 fun MonthSelector(
     month: YearMonth,
