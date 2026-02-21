@@ -69,10 +69,10 @@ flowchart LR
     end
 
     %% Connections
-    UI -->|User action| VM
-    VM -->|sendMsg(SocketMessage)| WS
-    WS -->|WebSocket frame (JSON)| Ktor
-    Ktor -->|Response via session.send()| WS
-    WS -->|Emit Flow| VM
-    VM -->|UI state update| UI
+    UI --> VM
+    VM --> WS
+    WS --> Ktor
+    Ktor --> WS
+    WS --> VM
+    VM --> UI
 ```
