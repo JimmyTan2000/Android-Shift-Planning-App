@@ -27,7 +27,7 @@ the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://githu
 to do, in a slightly different implementation logic.
 
 ## Project Architecture
- On a high level，our project works like this: 
+ On a high level, our project works like this: 
  ```mermaid
  flowchart LR
     %% Define the styles
