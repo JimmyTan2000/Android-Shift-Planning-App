@@ -14,7 +14,7 @@ shift planning usecase. To support this, we implemented a client-server architec
 2. Open **PgAdmin4**:
 - a) Now you should see a database server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. <br>
 ![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
-- b) You can register a new server (right click servers -> register -> server). 
+- b) You can register a new server (right click Servers -> register -> server). 
 - c) Fill in the fields: a name (TestServer)
     - hostname (localhost), port (5432)
     - maintenance database (postgres)
