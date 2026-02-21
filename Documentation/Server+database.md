@@ -1,24 +1,26 @@
 ## Server, database,network
-As we develop we came to realize that client-client interactions would be important feature in our
-shift planning usecase. The first solution that came to our mind is to implement a server-client architecure, while using a database to ensure data persistency across users.The choice of server is Ktor as introduced in the lecture
-, and the choice of Exposed+PostgreSQL comes from [this ktor documentation](https://ktor.io/docs/server-integrate-database.html)
+During development, we came to realize that client-client interactions would be important feature in our
+shift planning usecase. To support this, we implemented a client-server architecture with a database for persistent storage.
+- Server: Ktor (as introduced in the lecture)
+- Database: PostgreSQL, accessed via Exposed ORM [from this documentation](https://ktor.io/docs/server-integrate-database.html)
 
 
-### How to run the postgreSQL database server
-1. Install PostgreSQL from [their website](https://www.postgresql.org/download/windows/) (windows10 version18), and run the installer:
-   a) In the Stack Builder prompt, we selected `PostgreSQL 18(x64) on port 5432`
-   b) select other components (keep default, including **PgAdmin4**)
-   c) set a password for the `postgres` superUser (mark this)
+### PostgreSQL Database Setup
+1. Download and install PostgreSQL from [the official website](https://www.postgresql.org/download/windows/) (windows10 version18), During installation:
+   - a) In the Stack Builder prompt, select`PostgreSQL 18(x64) on port 5432`
+   - b) Keep default components (including **PgAdmin4**)
+   - c) set a password for the `postgres` superUser (mark this)
 
 2. Open **PgAdmin4**:
-- a) Now you should see a database Server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. ![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
+- a) Now you should see a database Server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. 
 - b) You can register a new Server (right click Servers -> register -> server) 
-- c) Fill out a name (TestServer)
+- c) Fill in the fields: a name (TestServer)
     - hostname (localhost), port (5432)
     - maintenance database (postgres)
     - Username (postgres), password (stored in step 1b)) and connect
+      ![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
 
-3. With this server active, you can replace this block in our `DatabaseFactory.kt` in server module with your own credentials
+3. With this server active, you can replace our database credentials in our `DatabaseFactory.kt` in server module with your own credentials
 
 ```bash
     fun init() {
@@ -35,13 +37,14 @@ replace "100.67.246.7/postgres" in `url`, `user` and `password` with your own in
 
 
 ## Database as remote data storage
-Additionally we want to show that on pgAdmin4 we can view the data stored in our app. Under Schemas-tables from our database we can view the two tables we created: shifts and users. 
-With SQL queries we can insert/alter/delete from these tables, ![SQLTables.png](Images/SQLTables.png)
-which is the same effect as calling our Dao methods from `database` package of `Server` module
+Using PgAdmin4, you can view the data stored by the app:
+- Navigate to Schemas → Tables to see our sql tables: shifts and users. 
+- You can modify the tables via SQL queries (insert, update, delete), which has the same effect as calling DAO methods in the
+`database` package.
 
 
 ## Websocket 
-In comparison to the traditional Rest API, websocket has the advantage of a **persistent** client-server connection, where the server can also push notification to the client. 
+In comparison to the traditional Rest APIs, websocket has the advantage of a **persistent** client-server connection, where the server can also push notification to the client. 
  I.e. it enables live-update for the clients, which is perfect for our usecase
 
 ```mermaid
