@@ -9,17 +9,18 @@ We used **PostgreSQL** as our remote database to store login credentials and the
 ---
 ## How to Run
 1.You need a postgreSQL database connection for the project to run. You can either 
-- join our tailnet to access our database server, or 
-- set up your own postgreSQL server (See [Database setup guide](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Server%2Bdatabase.md)
+- join our Tailscale network ([tailnet](https://tailscale.com/docs/concepts/tailnet)) to access our database server, or 
+- set up your own PostgreSQL server (See [Database setup guide](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Server%2Bdatabase.md)
 )
 
-2.once the db connection is working, start the ktor server from the terminal with `./gradlew :Server:run`
+2. Once the db connection is working, start the ktor server from the terminal with `./gradlew :Server:run`.
 
 
-3.Run the app in android studio with an emulator, Before running, set the server host:
+3. Run the app in Android Studio with an emulator, Before running, set the server host:
 - overwrite `const val CURRENT_HOST` with `EMULATOR_HOST` For Emulator
-- Overwrite with the server's real ip, if you wish to start the app on a physical android phone or another device (must be in the same network).
+- overwrite with the server's real IP, if you wish to start the app on a physical android phone or another device (must be in the same network).
 
+**`Note`**: If you wish to join our Tailscale Network instead of creating your own PostgreSQL server, download and install [Tailscale](https://tailscale.com/download), create an account, and contact us to add you into our tailnet. 
 
 
 ## Our MVP (Minimum Viable Product)
