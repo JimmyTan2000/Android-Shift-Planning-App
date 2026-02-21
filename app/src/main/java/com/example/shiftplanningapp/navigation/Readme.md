@@ -1,5 +1,6 @@
- ### 1.Why compose navigation?  
-A state `selectedview` inside **loginView** itself is necessary so that the redirection logic is possible in this view. But this would be a duplicate with the `selctedview` in **mainView**. To have a single source of truth we need `compose.navigation`, or the central “selectedview” inside mainViewmodel (a little bit chaotic right now)
+ ### 1.compose navigation 
+ Compose navigation is another way to do screen-switch other than the state-based approach, where we don't need to maintain a state
+and render one screen based on the state value, instead we render all screens and navigate between them
 
 ### 2.the structure:  
 ```
