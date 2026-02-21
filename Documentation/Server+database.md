@@ -1,8 +1,8 @@
 ## Server, Database, Network
 During development, we came to realize that client-client interactions would be important feature in our
-shift planning usecase. To support this, we implemented a client-server architecture with a database for persistent storage.
+shift planning usecase. To support this, we implemented a client-server architecture with a database for persistent data storage.
 - Server: Ktor (as introduced in the lecture)
-- Database: PostgreSQL, accessed via Exposed ORM [from this documentation](https://ktor.io/docs/server-integrate-database.html)
+- Database: PostgreSQL, accessed via Exposed ORM ([from this documentation])(https://ktor.io/docs/server-integrate-database.html)
 
 
 ### PostgreSQL Database Setup
@@ -18,7 +18,9 @@ shift planning usecase. To support this, we implemented a client-server architec
     - hostname (localhost), port (5432)
     - maintenance database (postgres)
     - Username (postgres), password (stored in step 1b)) and connect
-      ![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
+  
+
+![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
 
 3. With this server active, you can replace our database credentials in our `DatabaseFactory.kt` in server module with your own credentials
 
