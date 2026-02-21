@@ -1,4 +1,4 @@
-## Server, Database,Network
+## Server, Database, Network
 During development, we came to realize that client-client interactions would be important feature in our
 shift planning usecase. To support this, we implemented a client-server architecture with a database for persistent storage.
 - Server: Ktor (as introduced in the lecture)
@@ -6,14 +6,14 @@ shift planning usecase. To support this, we implemented a client-server architec
 
 
 ### PostgreSQL Database Setup
-1. Download and install PostgreSQL from [the official website](https://www.postgresql.org/download/windows/) (windows10 version18), During installation:
+1. Download and install PostgreSQL from [the official website](https://www.postgresql.org/download/windows/) (windows10 version18), during installation:
    - a) In the Stack Builder prompt, select`PostgreSQL 18(x64) on port 5432`
    - b) Keep default components (including **PgAdmin4**)
-   - c) set a password for the `postgres` superUser (mark this)
+   - c) Set a password for the `postgres` superUser (mark this)
 
 2. Open **PgAdmin4**:
-- a) Now you should see a database Server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. 
-- b) You can register a new Server (right click Servers -> register -> server) 
+- a) Now you should see a database server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. 
+- b) You can register a new server (right click servers -> register -> server) 
 - c) Fill in the fields: a name (TestServer)
     - hostname (localhost), port (5432)
     - maintenance database (postgres)
