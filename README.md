@@ -22,7 +22,7 @@ We used **PostgreSQL** as our remote database to store login credentials and shi
 
 
 ## Our MVP (Minimum Viable Product)
-For our project to be tested without depending on an active database server, we have an off-line version of
+For our project to be tested without depending on an active database server, we have an offline version of
 the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db). It showcases the core features we want
 to do, in a slightly different implementation logic.
 
