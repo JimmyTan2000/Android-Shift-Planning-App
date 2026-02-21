@@ -8,7 +8,7 @@ We used **PostgreSQL** as our remote database to store login credentials and shi
 
 ---
 ## How to Run
-1. You need a postgreSQL database connection for the project to run. You can either： 
+1. You need a postgreSQL database connection for the project to run. You can either: 
 - join our Tailscale network ([tailnet](https://tailscale.com/docs/concepts/tailnet)) to access our database server, or 
 - set up your own PostgreSQL server (see [database setup guide](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Server%2Bdatabase.md)).
 
