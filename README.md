@@ -1,12 +1,12 @@
 # Shift Planner App
-
 Welcome to the **Shift Planner App**! We built this native Android application to streamline employee scheduling and shift management. Using modern Android development practices, our app provides a responsive, intuitive interface for both staff and administrators to coordinate work schedules seamlessly.
 
 ## Important Notes
-This codebase currently uses in memory database and serves as an easy entry point for code testing. For persistent memory, refer to the `main` branch.
+This codebase is `depreciated`. It uses in memory database and serves as an easy entry point for code testing. For persistent memory, refer to the `main` branch. The project architecture has changed greatly in the `main` branch to integrate with an external database. Therefore, please refer to the `main` branch for the final code and its architecture. 
+
+However, this is still kept as an archive, as the main functionality does not change. The only practical difference is the database connection and memory persistence. 
 
 ## Key Features
-
 Our app utilizes role-based access control to serve two main types of users: **Users (Employees)** and **Admins (Managers)**.
 
 ### For Users (Employees):
@@ -22,15 +22,12 @@ Our app utilizes role-based access control to serve two main types of users: **U
 
 ---
 
-## High-Level Architecture & Libraries Used
-We built this app using the standard Android Jetpack suite (Jetpack Compose for declarative UI, Jetpack Navigation, and AndroidX ViewModels). We strictly followed the **MVVM (Model-View-ViewModel)** architecture to separate our UI from our business logic.
-
-**Third-Party Libraries Used:**
+## Third-Party Libraries Used:
 * **ThreeTenABP (`com.jakewharton.threetenabp`):** Fulfills our robust date and time calculations. While the latest Android development standards are shifting toward native API desugaring, we utilized this established library for our prototype to quickly backport the modern `java.time` APIs (like `LocalDate` and `YearMonth`) to older Android devices. We use it extensively in our `CalendarGrid`, `CalendarScreen`, and `MonthSelector` components to safely calculate week offsets, identify days of the week, and manage calendar UI logic reliably without requiring complex Gradle compiler configurations.
 
 ---
 
-## Project Structure
+## Project Architecture
 
 Our codebase is organized by feature and architectural layer within the `com.example.shiftplanningapp` package:
 
