@@ -19,12 +19,9 @@ We also used **PostgreSQL** as our remote database to store login credentials an
 
 
 ## Our MVP (Minimum Viable Product)
-Currently we don't have a host machine that can continuously run the database-server non-stop, and in case the db-server is not active, our app's authentification will fail (hang),
-because the server checks the authentification credentials stored in our db which is not available. 
-
 For our project to be tested without depending on an active database server, we have an off-line version of
-the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db). It showcases the core features we want
-to do, in a slightly different implementation logic.
+the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db). To showcase the core features we want
+to do.
 
 ## Project Architecture
  On a high level our project works like this: 
@@ -54,7 +51,7 @@ to do, in a slightly different implementation logic.
     Exposed <-->|"JDBC (SQL Queries / Results)"| Postgres
  ```
 and it could be split into two modules:
-### App module (app/src/main/java/com/example/shiftplanningapp/)
+### App module 
 This is our android application, as described in our [MVP branch](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db/README.md)  
 - `ui.screens`: Contains the full-page Jetpack Compose screens.
   - `AdminDashboardScreen.kt`: For admins to view and approve/reject pending shift requests.
@@ -109,24 +106,20 @@ Our server is built with ktor and acts as a lightweight backend that facilitates
 
 - Root (`Application.kt`): The backend entry point that initializes the database and spins up the Ktor Netty server on port 8080.
 
-## Third-Party Library Used: 
+## Dependencies and Third-Party Libraries: 
+- **JDK**: 21
 - `ThreeTenABP`(by Jake Wharton):
-  - In the client app, `org.threeten.bp.*` and `com.jakewharton.threetenabp.*` are imported in `MainActivity.kt`, `CalendarGrid.kt`, `ShiftViewModel.kt`, and `MonthSelector.kt`.
-  - It is initialized via `AndroidThreeTen.init(this)` in `MainActivity`.
+  - Backport of java.time API for Android devices below API 26.
   - Used heavily to calculate date offsets like `LocalDate.now().with(DayOfWeek.MONDAY)`.
 
-- `PostgreSQL JDBC Driver` (by PostgreSQL Global Development Group):
+- `PostgreSQL JDBC Driver`:
   - It is used when `driver = "org.postgresql.Driver"` is defined inside the `Database.connect` function within the file `DatabaseFactory.kt`.
 
+- `Ktor 2.3.7`: Remote server framework for handling HTTP and WebSocket connections
+- `OkHttp`: HTTP client engine used on the client side
+- `Kotlinx Serialization 1.6.0`: JSON encoding/decoding for WebSocket messages
+- `Exposed ORM 0.43.0`: Kotlin SQL framework for database queries and entity modeling
+- `Kotlin Coroutines 1.7.3`: Concurrency handling in client-server network
+- `Logback 1.4.14`: Structured logging for Ktor server
 
-## Dependencies
-- Jdk version 21
-- Third party libraries:
-  - `Ktor — 2.3.7`: Our remote server  
-  - `OkHttp`: Client-sided http engine
-  - `Kotlinx Serialization — 1.6.0`: JSON encoding/decoding in websocket sessions
-  - `PostgreSQL — 42.6.0 `: Our remote database that holds the data soure
-  - `Exposed ORM — 0.43.0`: Kotlin SQL framework to do databse queries, entity modeling etc.
-  - `Kotlin Coroutines — 1.7.3`: Concurrency handling in client-server network
-  - `Logback — 1.4.14`: Used by the Ktor server for structured logging.
-  - `ThreeTenABP — 1.4.6`: Backport of java.time API for Android devices below API 26.
+
