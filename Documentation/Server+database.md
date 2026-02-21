@@ -12,14 +12,15 @@ shift planning usecase. To support this, we implemented a client-server architec
    - c) Set a password for the `postgres` superUser (mark this)
 
 2. Open **PgAdmin4**:
-- a) Now you should see a database server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. 
-- b) You can register a new server (right click servers -> register -> server) 
+- a) Now you should see a database server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. <br>
+![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
+- b) You can register a new server (right click servers -> register -> server). 
 - c) Fill in the fields: a name (TestServer)
     - hostname (localhost), port (5432)
     - maintenance database (postgres)
-    - Username (postgres), password (stored in step 1b)) and connect <br>
+    - username (postgres), password (stored in step 1b)) and connect 
       
-![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
+
 
 3. With this server active, you can replace our database credentials in our `DatabaseFactory.kt` in server module with your own credentials
 
@@ -47,7 +48,7 @@ Using PgAdmin4, you can view the data stored by the app:
 
 ## Websocket 
 In comparison to the traditional Rest APIs, websocket has the advantage of a **persistent** client-server connection, where the server can also push notification to the client. 
- I.e. it enables live-update for the clients, which is perfect for our usecase
+ I.e. it enables live-update for the clients, which is perfect for our usecase.
 
 ```mermaid
 flowchart LR
