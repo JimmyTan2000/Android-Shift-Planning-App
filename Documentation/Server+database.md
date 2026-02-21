@@ -7,9 +7,9 @@ shift planning usecase. To support this, we implemented a client-server architec
 
 ### PostgreSQL Database Setup
 1. Download and install PostgreSQL from [the official website](https://www.postgresql.org/download/windows/) (windows10 version18), During installation:
-   a) In the Stack Builder prompt, select`PostgreSQL 18(x64) on port 5432`
-   b) Keep default components (including **PgAdmin4**)
-   c) set a password for the `postgres` superUser (mark this)
+   - a) In the Stack Builder prompt, select`PostgreSQL 18(x64) on port 5432`
+   - b) Keep default components (including **PgAdmin4**)
+   - c) set a password for the `postgres` superUser (mark this)
 
 2. Open **PgAdmin4**:
 - a) Now you should see a database Server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. 
