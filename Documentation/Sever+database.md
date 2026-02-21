@@ -46,18 +46,19 @@ In comparison to the traditional Rest API, websocket has the advantage of a **pe
 
 ```mermaid
 flowchart LR
-    %% Define node styles
+    %% Node styles
     classDef ui fill:#3498db,stroke:#2980b9,stroke-width:2px,color:#fff
     classDef vm fill:#1abc9c,stroke:#16a085,stroke-width:2px,color:#fff
     classDef ws fill:#e67e22,stroke:#d35400,stroke-width:2px,color:#fff
     classDef server fill:#2ecc71,stroke:#27ae60,stroke-width:2px,color:#fff
     classDef db fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
+    classDef label fill:#fff,stroke:#aaa,stroke-width:1px,color:#000
 
-    %% Nodes
+    %% Main nodes
     UI["Compose UI"]:::ui
     VM["ViewModel"]:::vm
     WS["WebSocket Client"]:::ws
-    
+
     subgraph ServerSide
         direction TB
         Ktor["Ktor WebSocket Server"]:::server
@@ -68,11 +69,28 @@ flowchart LR
         DB --> Logic
     end
 
+    %% Edge labels as intermediate nodes
+    UI_VM["User Interaction"]:::label
+    VM_WS["Create & send SocketMessage"]:::label
+    WS_Ktor["WebSocket frame (JSON)"]:::label
+    Ktor_WS["session.send() response"]:::label
+    WS_VM["Emit via Flow"]:::label
+    VM_UI["Update UI state"]:::label
+    UI_LAUNCH["LaunchedEffect reacts\n(Toast / Navigation / UI update)"]:::label
+
     %% Connections
-    UI --> VM
-    VM --> WS
-    WS --> Ktor
-    Ktor --> WS
-    WS --> VM
-    VM --> UI
+    UI --> UI_VM --> VM
+    VM --> VM_WS --> WS
+    WS --> WS_Ktor --> Ktor
+    Ktor --> Ktor_WS --> WS
+    WS --> WS_VM --> VM
+    VM --> VM_UI --> UI
+    UI --> UI_LAUNCH
+
+    %% Optional: multi-client broadcast (illustrative)
+    subgraph Broadcast
+        direction TB
+        Clients["Other Clients\n(optional broadcast)"]:::ws
+        Ktor --> Clients
+    end
 ```
