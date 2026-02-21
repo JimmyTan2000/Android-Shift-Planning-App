@@ -45,27 +45,34 @@ In comparison to the traditional Rest API, websocket has the advantage of a **pe
  I.e. it enables live-update for the clients, which is perfect for our usecase
 
 ```mermaid
-sequenceDiagram
-    participant UI as Compose UI
-    participant VM as ViewModel
-    participant WS as WebSocketClient
-    participant Server as Ktor Server
-    participant DB as Database
+flowchart LR
+    %% Define node styles
+    classDef ui fill:#3498db,stroke:#2980b9,stroke-width:2px,color:#fff
+    classDef vm fill:#1abc9c,stroke:#16a085,stroke-width:2px,color:#fff
+    classDef ws fill:#e67e22,stroke:#d35400,stroke-width:2px,color:#fff
+    classDef server fill:#2ecc71,stroke:#27ae60,stroke-width:2px,color:#fff
+    classDef db fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
 
-    UI->>VM: User interaction (e.g. Register / Apply Shift)
-    VM->>WS: Create SocketMessage\nsendMsg()
-    WS->>Server: WebSocket frame (JSON)
+    %% Nodes
+    UI["Compose UI"]:::ui
+    VM["ViewModel"]:::vm
+    WS["WebSocket Client"]:::ws
+    
+    subgraph ServerSide
+        direction TB
+        Ktor["Ktor WebSocket Server"]:::server
+        Logic["Business Logic + DB Access"]:::server
+        DB["Database (PostgreSQL)"]:::db
+        Ktor --> Logic
+        Logic --> DB
+        DB --> Logic
+    end
 
-    Server->>Server: handleIncomingMessage()\nDispatch by MessageType
-    Server->>DB: Execute business logic\n(DB operations)
-    DB-->>Server: Result
-
-    Server->>WS: session.send(response)
-    WS->>WS: Receive frame\nDecode JSON
-    WS->>VM: Emit via Flow (_incomingMessages)
-
-    VM->>VM: Update UI state
-    VM->>UI: State change observed
-
-    UI->>UI: LaunchedEffect reacts\n(Toast / Navigation / UI update)
+    %% Connections
+    UI -->|User action| VM
+    VM -->|sendMsg(SocketMessage)| WS
+    WS -->|WebSocket frame (JSON)| Ktor
+    Ktor -->|Response via session.send()| WS
+    WS -->|Emit Flow| VM
+    VM -->|UI state update| UI
 ```
