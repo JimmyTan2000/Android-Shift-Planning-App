@@ -4,24 +4,24 @@
 
 In this project we implemented an **Android application**  in Kotlin that allows users to collaboratively organize their shift planning with colleagues over the network. Users can view and manage planned shifts in real-time.
 
-We also used **PostgreSQL** as our remote database to store login credentials and the shift planning data, ensuring persistency and multi-user synchronization.
+We used **PostgreSQL** as our remote database to store login credentials and the shift planning data, ensuring persistency and multi-user synchronization.
 
 ---
 ## How to Run
-1.You need a postgreSQL database connection for the project to run. You can join our tailnet to access our database server, or set up your own postgreSQL server (See [How to run the postgreSQL database server](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Server%2Bdatabase.md)
-)
+1. You need a postgreSQL database connection for the project to run. You can either 
+- join our Tailscale network ([tailnet](https://tailscale.com/docs/concepts/tailnet)) to access our database server, or 
+- set up your own PostgreSQL server (see [database setup guide](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Server%2Bdatabase.md)).
 
-2.once the db connection works, start the ktor server in the terminal with `./gradlew :Server:run`
+2. Once the db connection is working, start the ktor server from the terminal with `./gradlew :Server:run`.
 
+3. Run the app in Android Studio with an emulator, Before running, set the server host:
+- overwrite `const val CURRENT_HOST` with `EMULATOR_HOST` for Emulator.
+- overwrite with the server's real IP, if you wish to start the app on a physical android phone or another device (must be in the same network).
 
-3.start the app in android studio with an emulator, before that, overwrite `const val CURRENT_HOST` with `EMULATOR_HOST`. Overwrite with the real ip adress of the server host, if you wish to start the app on a physical android phone or another device (must be in the same network).
-
+**`Note`**: If you wish to join our Tailscale Network instead of creating your own PostgreSQL server, download and install [Tailscale](https://tailscale.com/download), create an account, and contact us to add you into our tailnet. 
 
 
 ## Our MVP (Minimum Viable Product)
-Currently we don't have a host machine that can continuously run the database-server non-stop, and in case the db-server is not active, our app's authentification will fail (hang),
-because the server checks the authentification credentials stored in our db which is not available. 
-
 For our project to be tested without depending on an active database server, we have an off-line version of
 the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://github.com/TCSTP/project-shiftplanningapp/tree/mvp-wo-db). It showcases the core features we want
 to do, in a slightly different implementation logic.
