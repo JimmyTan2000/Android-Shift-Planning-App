@@ -8,23 +8,14 @@ We also used **PostgreSQL** as our remote database to store login credentials an
 
 ---
 ## How to Run
-1. Start the remote PostgreSQL database server
-2. Start the ktor server with `./gradlew :Server:run`
-3. Run the app in Android Studio with emulator or in a real physical android device by installing the built apk file on it.
+1.You need a postgreSQL database connection for the project to run. You can join our tailnet to access our database server, or set up your own postgreSQL server (See [How to run the postgreSQL database server](https://github.com/TCSTP/project-shiftplanningapp/blob/readme/Documentation/Sever%2Bdatabase.md)
+)
 
-Some notes:
+2.once the db connection works, start the ktor server in the terminal with `./gradlew :Server:run`
 
-1. It is possible to connect multiple clients to the server by running the app (step3) 
-on multiple devices.
-- For this you need to know the ip of the machine running the ktor-server.
-- Overwrite `const val CURRENT_HOST =` with your own ip address in **NetworkConfig.kt** under `network` package from `app` module
-- First start the server then the client (from any device over the same network), with the server logs and app's logcat you can verify whether the connection is successful
 
-2. To test our app on localhost:
-- Overwrite `const val CURRENT_HOST =` with `EMULATOR_HOST` in **NetworkConfig.kt** under `network` package from `app` module
-- Start the server, then an emulator on the same device. Other devices cannot be connected.
+3.start the app in android studio with an emulator, before that, overwrite `const val CURRENT_HOST` with `EMULATOR_HOST`. Overwrite with the real ip adress of the server host, if you wish to start the app on a physical android phone or another device (must be in the same network).
 
-3. It is also possible to configure your own database server
 
 
 ## Our MVP (Minimum Viable Product)
