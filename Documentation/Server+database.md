@@ -43,6 +43,7 @@ Using PgAdmin4, you can view the data stored by the app:
 - You can modify the tables via SQL queries (insert, update, delete), which has the same effect as calling DAO methods in the
 `database` package.
 
+![SQLTables.png](Images/SQLTables.png)
 
 ## Websocket 
 In comparison to the traditional Rest APIs, websocket has the advantage of a **persistent** client-server connection, where the server can also push notification to the client. 
