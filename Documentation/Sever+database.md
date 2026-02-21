@@ -76,7 +76,7 @@ flowchart LR
     Ktor_WS["session.send() response"]:::label
     WS_VM["Emit via Flow"]:::label
     VM_UI["Update UI state"]:::label
-    UI_LAUNCH["LaunchedEffect reacts\n(Toast / Navigation / UI update)"]:::label
+    UI_LAUNCH["LaunchedEffect reacts"]:::label
 
     %% Connections
     UI --> UI_VM --> VM
@@ -87,10 +87,4 @@ flowchart LR
     VM --> VM_UI --> UI
     UI --> UI_LAUNCH
 
-    %% Optional: multi-client broadcast (illustrative)
-    subgraph Broadcast
-        direction TB
-        Clients["Other Clients\n(optional broadcast)"]:::ws
-        Ktor --> Clients
-    end
 ```
