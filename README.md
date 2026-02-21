@@ -2,9 +2,9 @@
 
 ## Overview
 
-In this project we implemented an **Android application**  in Kotlin that allows users to collaboratively organize their shift planning with colleagues over the network. Users can view and manage planned shifts in real-time.
+In this project, we implemented an **Android application**  in Kotlin that allows users to collaboratively organize their shift planning with colleagues over the network. Users can view and manage planned shifts in real-time.
 
-We used **PostgreSQL** as our remote database to store login credentials and the shift planning data, ensuring persistency and multi-user synchronization.
+We used **PostgreSQL** as our remote database to store login credentials and shift planning data, ensuring persistency and multi-user synchronization.
 
 ---
 ## How to Run
@@ -27,7 +27,7 @@ the app as our MVP in branch `mvp-wo-db`, check also [this readme](https://githu
 to do, in a slightly different implementation logic.
 
 ## Project Architecture
- On a high level our project works like this: 
+ On a high level，our project works like this: 
  ```mermaid
  flowchart LR
     %% Define the styles
