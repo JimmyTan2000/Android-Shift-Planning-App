@@ -1,0 +1,42 @@
+## Server, database,network
+
+### Motivation
+It didn't occur to us as we brainstorm the project idea, but as we develop we came to realize that client-client interactions would be important feature in our
+shift planning usecase. The first solution that came to our mind is to implement a server-client architecure, while using a database to ensure data persistency across different users.The choice of server is Ktor as introduced in the lecture
+, and the choice of Exposed+PostgreSQL comes from [this ktor documentation](https://ktor.io/docs/server-integrate-database.html)
+
+
+### How to run the postgreSQL database server
+1. Install PostgreSQL from [their website](https://www.postgresql.org/download/windows/) (windows10 version18), and run the installer:
+   a) In the Stack Builder prompt, we selected `PostgreSQL 18(x64) on port 5432`
+   b) select other components (keep default, including **PgAdmin4**)
+   c) set a password for the `postgres` superUser (mark this)
+
+2. Open **PgAdmin4**:
+- a) Now you should see a database Server called `postgreSQL 18` installed in step 1a) in the left sidebar, and under it a default database called `postgres`. ![Pgadmin4_Start.png](Images/Pgadmin4_Start.png)
+- b) You can register a new Server (right click Servers -> register -> server) 
+- c) Fill out a name (TestServer)
+    - hostname (localhost), port (5432)
+    - maintenance database (postgres)
+    - Username (postgres), password (stored in step 1b)) and connect
+
+3. With this server active, you can replace this block in our `DatabaseFactory.kt` in server module with your own credentials
+
+```bash
+    fun init() {
+        Database.connect(
+            url = "jdbc:postgresql://100.67.246.7/postgres",
+            driver = "org.postgresql.Driver",
+            user = "postgres"
+            password = "shiftplanner3321"
+        )
+```
+replace "100.67.246.7/postgres" in `url`, `user` and `password` with your own in 2c)
+
+4.`init()` is called in `Application.kt` the entry point of our server module, so you can see from the server logs to verify database connection.
+
+
+## Database as remote data storage
+Additionally, 
+
+
