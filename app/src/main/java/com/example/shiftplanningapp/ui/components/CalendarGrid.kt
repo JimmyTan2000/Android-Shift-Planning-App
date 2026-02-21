@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -23,10 +25,14 @@ fun CalendarGrid(
     vmManager: ViewModelManager,
     modifier: Modifier = Modifier
 ) {
+    val allShifts by vmManager.shiftVM.allShifts.collectAsState()
+    val loggedInUser = vmManager.authVM.loggedInUser
+
     val daysOfWeek = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
     val firstDayOfMonth = month.atDay(1)
     val startOffset = (firstDayOfMonth.dayOfWeek.value + 6) % 7
     val totalDays = month.lengthOfMonth()
+
     val prevMonth = month.minusMonths(1)
     val prevMonthDays = prevMonth.lengthOfMonth()
 
@@ -62,11 +68,16 @@ fun CalendarGrid(
                     var nightStatus: String? = null
 
                     if (dayIdx in 0..4) {
-                        morningStatus = vmManager.shiftVM.getShiftsForDate(cellDateString, TimeSlot.MORNING)
-                            .find { it.username == vmManager.authVM.loggedInUser }?.status
+                        // 2. Filter from the actively observed `allShifts` list instead of calling a one-off function
+                        val cellShifts = allShifts.filter { it.date == cellDateString }
 
-                        nightStatus = vmManager.shiftVM.getShiftsForDate(cellDateString, TimeSlot.NIGHT)
-                            .find { it.username == vmManager.authVM.loggedInUser }?.status
+                        morningStatus = cellShifts.find {
+                            it.slot == TimeSlot.MORNING.name && it.username == loggedInUser
+                        }?.status
+
+                        nightStatus = cellShifts.find {
+                            it.slot == TimeSlot.NIGHT.name && it.username == loggedInUser
+                        }?.status
                     }
 
                     CalendarCell(

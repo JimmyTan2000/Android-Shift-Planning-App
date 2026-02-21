@@ -18,23 +18,30 @@ import com.example.shiftplanningapp.viewmodel.ViewModelManager
 
 @Composable
 fun PasswordResetScreen(vmManager: ViewModelManager, navController: NavHostController) {
-
-
     val authVM = vmManager.authVM
     val context = LocalContext.current
-    val pwResetResult by authVM.pwResetResult.collectAsState()
 
-    LaunchedEffect(pwResetResult) {
-        pwResetResult?.let { message ->
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+    val serverMessage by authVM.serverMessage.collectAsState()
+    val uiError by authVM.uiError.collectAsState()
 
-            // If success, navigate to Login
-            if (message.contains("success", ignoreCase = true)) {
+    var username by remember { mutableStateOf("") }
+    var pass by remember { mutableStateOf("") }
+    var rePass by remember { mutableStateOf("") }
+
+    LaunchedEffect(uiError) {
+        uiError?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            authVM.clearMessages()
+        }
+    }
+
+    LaunchedEffect(serverMessage) {
+        serverMessage?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            if (msg.contains("successfully", ignoreCase = true)) {
                 navController.navigate(NavRoutes.Login)
             }
-
-            // Reset ViewModel state after handling
-            authVM.clearPwResetState()
+            authVM.clearMessages()
         }
     }
 
@@ -49,24 +56,24 @@ fun PasswordResetScreen(vmManager: ViewModelManager, navController: NavHostContr
 
         Column(Modifier.padding(32.dp)) {
             OutlinedTextField(
-                value = authVM.pwResetUsername,
-                onValueChange = { authVM.pwResetUsername = it },
+                value = username,
+                onValueChange = { username = it },
                 label = { Text("Username") },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = true
             )
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
-                value = authVM.pwResetNewPassword,
-                onValueChange = { authVM.pwResetNewPassword = it },
+                value = pass,
+                onValueChange = { pass = it },
                 label = { Text("New Password") },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
-                value = authVM.pwResetRepeatPassword,
-                onValueChange = { authVM.pwResetRepeatPassword = it },
+                value = rePass,
+                onValueChange = { rePass = it },
                 label = { Text("Re-enter password") },
                 visualTransformation = PasswordVisualTransformation(),
                 modifier = Modifier.fillMaxWidth()
@@ -76,19 +83,7 @@ fun PasswordResetScreen(vmManager: ViewModelManager, navController: NavHostContr
 
             Button(
                 onClick = {
-                    //local checks empty fields, pw match re-pw
-                    if (authVM.pwResetUsername.isBlank() ||
-                        authVM.pwResetNewPassword.isBlank() ||
-                        authVM.pwResetRepeatPassword.isBlank()) {
-                        Toast.makeText(context, "Please fill all fields", Toast.LENGTH_SHORT).show()
-                        return@Button
-                    }
-                    if (authVM.pwResetNewPassword != authVM.pwResetRepeatPassword) {
-                        Toast.makeText(context, "Passwords do not match", Toast.LENGTH_SHORT).show()
-                        return@Button
-                    }
-                    authVM.broadcastPasswordReset()
-
+                    authVM.attemptPasswordReset(username, pass, rePass)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                 modifier = Modifier.fillMaxWidth()

@@ -10,12 +10,11 @@ import androidx.navigation.NavHostController
 import com.example.shiftplanningapp.navigation.NavRoutes
 import com.example.shiftplanningapp.ui.components.*
 import com.example.shiftplanningapp.viewmodel.ViewModelManager
-import org.threeten.bp.YearMonth
 
 @Composable
 fun ShiftOverviewScreen(vmManager: ViewModelManager, navController: NavHostController) {
     val shiftVM = vmManager.shiftVM
-    val currentMonth = shiftVM.currentMonth
+    val currentMonth by shiftVM.currentMonth.collectAsState()
 
     Column(Modifier.fillMaxSize()) {
 
