@@ -1,4 +1,4 @@
-## Server, database,network
+## Server, Database, Network
 As we develop we came to realize that client-client interactions would be important feature in our
 shift planning usecase. The first solution that came to our mind is to implement a server-client architecure, while using a database to ensure data persistency across users.The choice of server is Ktor as introduced in the lecture
 , and the choice of Exposed+PostgreSQL comes from [this ktor documentation](https://ktor.io/docs/server-integrate-database.html)
